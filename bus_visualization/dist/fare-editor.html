@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一元区间快速录入</title>
+  <meta name="description" content="为一元起步公交线路快速录入各站一元最远到站">
+  <link rel="stylesheet" href="./fare-editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="back-link">← 返回地图</a>
+    <div><p>SHANGHAI TRANSIT</p><h1>一元区间快速录入</h1></div>
+    <button id="export-button" class="primary" disabled>保存当前 TXT</button>
+  </header>
+
+  <main class="editor-shell">
+    <aside class="controls">
+      <label>线路<input id="line-search" type="search" placeholder="搜索线路名称"></label>
+      <label>选择线路<select id="line-select"></select></label>
+      <label>运行方向<select id="direction-select"></select></label>
+      <div class="progress-card"><strong id="progress-value">0 / 0</strong><span>已设置最远站（终点不计）</span><div><i id="progress-bar"></i></div></div>
+      <section class="help">
+        <h2>快速录入</h2>
+        <p>拖动滑杆，或把下方站点拖到相应的“最远到站”区域。若下一站起就超过1元，请保持该行不动；终点站无需填写。</p>
+      </section>
+      <div id="station-palette" class="station-palette" aria-label="可拖动站点"></div>
+      <button id="clear-button" class="quiet" disabled>清空当前方向</button>
+    </aside>
+
+    <section class="workspace">
+      <div id="route-heading" class="route-heading"><h2>请选择线路</h2><p>选择后即可开始录入。</p></div>
+      <div class="column-head"><span>上车站</span><span>拖动选择</span><span>1元最远到站</span></div>
+      <div id="rows" class="rows"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./fare-editor.js?v=20260922-jiangfeng"></script>
+</body>
+</html>

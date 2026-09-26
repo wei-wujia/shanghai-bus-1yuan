@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-09-26",
+  "status": "review_only",
+  "note": "以下线路来自高德公交线路关键词检索，尚未写入线路白名单、raw 或地图。票价为高德当前字段，仍需人工复核线路是否面向公众及是否享受换乘优惠。",
+  "search_keywords": [
+    "医院",
+    "医疗",
+    "健康",
+    "免费",
+    "班车",
+    "直通车",
+    "就医",
+    "体检",
+    "免费班车",
+    "卫生服务中心班车",
+    "单环线班车",
+    "医疗专线",
+    "接驳专线",
+    "通勤班车"
+  ],
+  "new_candidates": [
+    {
+      "line_name": "临港DZ22线(直达班车)",
+      "review_note": "高德标价0元；需确认是否为长期、面向公众的线路。",
+      "directions": [
+        {
+          "amap_line_id": "900000257191",
+          "start_stop": "顶科枢纽站",
+          "end_stop": "滴水湖枢纽站",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 2
+        }
+      ]
+    },
+    {
+      "line_name": "漕河泾开发区班车B线",
+      "review_note": "高德标价0元；可能属于园区班车，需确认乘坐限制。",
+      "directions": [
+        {
+          "amap_line_id": "900000050472",
+          "start_stop": "宜山路合川路",
+          "end_stop": "宜山路合川路",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 6
+        }
+      ]
+    },
+    {
+      "line_name": "高东免费班车",
+      "review_status": "approved_and_imported",
+      "review_note": "检索到两个不同端点的0元方向，可能是两条子线而不是往返方向。",
+      "directions": [
+        {
+          "amap_line_id": "900000174121",
+          "start_stop": "杨园公园",
+          "end_stop": "港绣路东川公路",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 12
+        },
+        {
+          "amap_line_id": "900000174122",
+          "start_stop": "永新村",
+          "end_stop": "园二路新园路",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 9
+        }
+      ]
+    },
+    {
+      "line_name": "航头鹤沙社区卫生服务中心单环线班车",
+      "review_status": "approved_and_imported",
+      "review_note": "医疗相关社区班车，高德标价0元。",
+      "directions": [
+        {
+          "amap_line_id": "900000146911",
+          "start_stop": "航头鹤沙社区卫生服务中心",
+          "end_stop": "航头鹤沙社区卫生服务中心",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 17
+        }
+      ]
+    },
+    {
+      "line_name": "红阳定班车",
+      "review_status": "approved_and_imported",
+      "review_note": "两个方向均为固定1元；需确认当前是否正常运营。",
+      "directions": [
+        {
+          "amap_line_id": "900000131567",
+          "start_stop": "红梓路东小港桥",
+          "end_stop": "亭林汽车站",
+          "basic_price": "1",
+          "total_price": "1",
+          "stop_count": 11
+        },
+        {
+          "amap_line_id": "900000131566",
+          "start_stop": "亭林汽车站",
+          "end_stop": "红梓路东小港桥",
+          "basic_price": "1",
+          "total_price": "1",
+          "stop_count": 9
+        }
+      ]
+    },
+    {
+      "line_name": "沪东工作日早高峰定制班车",
+      "review_note": "高德标价0元；名称显示仅工作日早高峰运行。",
+      "directions": [
+        {
+          "amap_line_id": "900000234007",
+          "start_stop": "沪南小区",
+          "end_stop": "沪南小区",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 7
+        }
+      ]
+    },
+    {
+      "line_name": "文旅接驳专线GATEM班车",
+      "review_note": "高德标价0元；可能是活动或文旅临时接驳线。",
+      "directions": [
+        {
+          "amap_line_id": "900000259881",
+          "start_stop": "西岸梦中心",
+          "end_stop": "西岸梦中心",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 4
+        }
+      ]
+    },
+    {
+      "line_name": "上海交大徐汇校区-闵行校区教工通勤班车",
+      "review_note": "高德标价0元，但名称明确为教工通勤班车，可能不对公众开放。",
+      "directions": [
+        {
+          "amap_line_id": "900000256470",
+          "start_stop": "上海交大徐汇校区",
+          "end_stop": "上海交大闵行校区",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 2
+        }
+      ]
+    },
+    {
+      "line_name": "上海交大闵行校区-徐汇校区教工通勤班车",
+      "review_note": "高德标价0元，但名称明确为教工通勤班车，可能不对公众开放。",
+      "directions": [
+        {
+          "amap_line_id": "900000256469",
+          "start_stop": "上海交大闵行校区",
+          "end_stop": "上海交大徐汇校区",
+          "basic_price": "0",
+          "total_price": "0",
+          "stop_count": 2
+        }
+      ]
+    }
+  ],
+  "already_in_project": [
+    "航头鹤沙社区卫生服务中心单环线班车",
+    "高东免费班车",
+    "红阳定班车",
+    "嘉定区江桥医院免费健康直通车",
+    "医疗服务专线",
+    "医疗专线2号线",
+    "银春地区便民班车",
+    "友好村便民班车",
+    "君莲地区便民班车"
+  ],
+  "not_candidates_due_to_price": [
+    {
+      "line_name": "上海交大张江通勤班车",
+      "reason": "高德各方向标价9元"
+    },
+    {
+      "line_name": "嘉五线",
+      "reason": "高德各方向标价9元"
+    },
+    {
+      "line_name": "776路",
+      "reason": "高德各方向标价2元"
+    },
+    {
+      "line_name": "临港定制15线",
+      "reason": "高德各方向标价2元"
+    },
+    {
+      "line_name": "临港综合社区定班车",
+      "reason": "高德各方向标价2元"
+    }
+  ]
+}

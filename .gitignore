@@ -1,0 +1,27 @@
+# 本机密钥与环境配置
+.env
+.env.*
+!.env.example
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# 抓取断点、临时文件与日志
+tmp/
+*.tmp
+*.log
+data/fetch_detail_cache.json
+data/stops_lines_cache.json
+
+# 本机系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 仅作开发参考，不随公开仓库发布
+高德控制台调用api参数.pdf

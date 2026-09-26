@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上海 0/1 元公交地图</title>
+  <meta name="description" content="浏览与检索上海已采集的 0/1 元公交线路和站点">
+  <link rel="preconnect" href="https://webrd01.is.autonavi.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css?v=20260926-github-pages-v1">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="公交检索与详情">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><p class="eyebrow">SHANGHAI TRANSIT</p><h1>一元公交地图</h1></div>
+      </header>
+
+      <section class="overview" aria-label="数据概览">
+        <div><strong id="route-count">—</strong><span>线路方向</span></div>
+        <div><strong id="stop-count">—</strong><span>站点</span></div>
+        <div><strong id="line-count">—</strong><span>线路</span></div>
+      </section>
+
+      <a class="editor-entry" href="./fare-editor.html">录入一元最远到站 <span>→</span></a>
+
+      <section class="search-panel">
+        <div class="mode-tabs" role="tablist" aria-label="搜索类型">
+          <button class="mode-tab active" data-mode="line" role="tab" aria-selected="true">线路</button>
+          <button class="mode-tab" data-mode="stop" role="tab" aria-selected="false">站点</button>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" autocomplete="off" placeholder="输入线路名称，如 1845路" aria-label="搜索线路">
+          <kbd>ESC</kbd>
+        </label>
+        <div id="search-results" class="search-results" aria-live="polite"></div>
+      </section>
+
+      <section id="detail-panel" class="detail-panel">
+        <div class="empty-state">
+          <div class="empty-map" aria-hidden="true">⌖</div>
+          <h2>从地图开始探索</h2>
+          <p>搜索线路或站点，也可以直接点击地图上的站点查看途经车辆。</p>
+        </div>
+      </section>
+
+      <footer>
+        <span><i class="legend-line"></i>线路</span>
+        <span><i class="legend-variable"></i>1元起步线路</span>
+        <span><i class="legend-stop"></i>站点</span>
+        <span>坐标 GCJ-02</span>
+      </footer>
+    </aside>
+
+    <section class="map-stage" aria-label="公交地图">
+      <div id="map"></div>
+      <div class="map-toolbar">
+        <button id="show-all" class="tool-button primary" title="显示全部线路">全图展示</button>
+        <button id="toggle-stops" class="tool-button active" aria-pressed="true">站点</button>
+        <button id="toggle-lines" class="tool-button active" aria-pressed="true">线路</button>
+      </div>
+      <div id="loading" class="loading-card"><span class="loader"></span><div><strong>正在铺开公交网络</strong><small>载入线路与站点数据…</small></div></div>
+      <div class="map-note">地图底图 © 高德地图</div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js?v=20260926-github-pages-v1"></script>
+</body>
+</html>

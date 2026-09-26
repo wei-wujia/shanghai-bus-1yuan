@@ -1,0 +1,5353 @@
+{
+  "candidate_lines": 602,
+  "raw_files_used": 599,
+  "accepted_directions": 1020,
+  "accepted_one_yuan_directions": 766,
+  "accepted_zero_yuan_directions": 52,
+  "accepted_starts_at_one_directions": 202,
+  "line_status_counts": {
+    "matched": 592,
+    "not_found": 10
+  },
+  "direction_price_counts": {
+    "non_one_yuan": 210,
+    "one_yuan": 764,
+    "zero_price": 52
+  },
+  "lines": [
+    {
+      "line_name": "1001路",
+      "source": "data\\raw\\1001路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1002路",
+      "source": "data\\raw\\1002路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1003路",
+      "source": "data\\raw\\1003路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1004路",
+      "source": "data\\raw\\1004路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1005路",
+      "source": "data\\raw\\1005路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1006路(环线)",
+      "source": "data\\raw\\1006路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1007路",
+      "source": "data\\raw\\1007路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1008路",
+      "source": "data\\raw\\1008路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1009路",
+      "source": "data\\raw\\1009路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1010路",
+      "source": "data\\raw\\1010路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1011路",
+      "source": "data\\raw\\1011路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1012路(环线)",
+      "source": "data\\raw\\1012路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1013路",
+      "source": "data\\raw\\1013路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1014路",
+      "source": "data\\raw\\1014路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1015路",
+      "source": "data\\raw\\1015路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1016路",
+      "source": "data\\raw\\1016路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1017路(环线)",
+      "source": "data\\raw\\1017路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1018路",
+      "source": "data\\raw\\1018路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1019路(环线)",
+      "source": "data\\raw\\1019路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1020路",
+      "source": "data\\raw\\1020路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1021路(环线)",
+      "source": "data\\raw\\1021路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1022路",
+      "source": "data\\raw\\1022路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1023路(高峰线)",
+      "source": "data\\raw\\1023路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1024路",
+      "source": "data\\raw\\1024路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1025路",
+      "source": "data\\raw\\1025路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1026路环线",
+      "source": "data\\raw\\1026路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1027路",
+      "source": "data\\raw\\1027路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "高峰线1028路",
+      "source": "data\\raw\\1028路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1029路环线",
+      "source": "data\\raw\\1029路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1030路",
+      "source": "data\\raw\\1030路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1031路",
+      "source": "data\\raw\\1031路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1032路",
+      "source": "data\\raw\\1032路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1033路(环线)",
+      "source": "data\\raw\\1033路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1034路",
+      "source": "data\\raw\\1034路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1035路",
+      "source": "data\\raw\\1035路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1036路",
+      "source": "data\\raw\\1036路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1037路",
+      "source": "data\\raw\\1037路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1038路",
+      "source": "data\\raw\\1038路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1039路",
+      "source": "data\\raw\\1039路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1040路",
+      "source": "data\\raw\\1040路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1041路",
+      "source": "data\\raw\\1041路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1042路",
+      "source": "data\\raw\\1042路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1043路",
+      "source": "data\\raw\\1043路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1045路",
+      "source": "data\\raw\\1045路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1046路(环线)",
+      "source": "data\\raw\\1046路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1047路",
+      "source": "data\\raw\\1047路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1048路",
+      "source": "data\\raw\\1048路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1049路",
+      "source": "data\\raw\\1049路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1050路",
+      "source": "data\\raw\\1050路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1051路",
+      "source": "data\\raw\\1051路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1054路",
+      "source": "data\\raw\\1054路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1055路",
+      "source": "data\\raw\\1055路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1056路",
+      "source": "data\\raw\\1056路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1057路",
+      "source": "data\\raw\\1057路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1058路",
+      "source": "data\\raw\\1058路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1059路",
+      "source": "data\\raw\\1059路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 1,
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1061路",
+      "source": "data\\raw\\1061路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1062路",
+      "source": "data\\raw\\1062路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1063路",
+      "source": "data\\raw\\1063路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1064路",
+      "source": "data\\raw\\1064路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1065路",
+      "source": "data\\raw\\1065路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1066路",
+      "source": "data\\raw\\1066路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1068路",
+      "source": "data\\raw\\1068路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1069路",
+      "source": "data\\raw\\1069路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1070路",
+      "source": "data\\raw\\1070路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1071路",
+      "source": "data\\raw\\1071路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1072路",
+      "source": "data\\raw\\1072路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1073路",
+      "source": "data\\raw\\1073路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1074路",
+      "source": "data\\raw\\1074路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1075路",
+      "source": "data\\raw\\1075路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1076路",
+      "source": "data\\raw\\1076路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1077路",
+      "source": "data\\raw\\1077路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1078路",
+      "source": "data\\raw\\1078路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1079路",
+      "source": "data\\raw\\1079路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1080路",
+      "source": "data\\raw\\1080路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1082路",
+      "source": "data\\raw\\1082路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1083路",
+      "source": "data\\raw\\1083路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1085路",
+      "source": "data\\raw\\1085路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1087路",
+      "source": "data\\raw\\1087路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1088路",
+      "source": "data\\raw\\1088路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1089路",
+      "source": "data\\raw\\1089路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1090路",
+      "source": "data\\raw\\1090路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1091路",
+      "source": "data\\raw\\1091路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1092路",
+      "source": "data\\raw\\1092路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1093路",
+      "source": "data\\raw\\1093路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1094路",
+      "source": "data\\raw\\1094路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1095路",
+      "source": "data\\raw\\1095路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1096路",
+      "source": "data\\raw\\1096路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1096路直达车",
+      "source": "data\\raw\\1096路直达车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1097路",
+      "source": "data\\raw\\1097路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1099路",
+      "source": "data\\raw\\1099路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1100路",
+      "source": "data\\raw\\1100路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1101路",
+      "source": "data\\raw\\1101路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1104路",
+      "source": "data\\raw\\1104路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1108路(环线)",
+      "source": "data\\raw\\1108路(环线).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1109路",
+      "source": "data\\raw\\1109路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1110路",
+      "source": "data\\raw\\1110路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1111路内环",
+      "source": "data\\raw\\1111路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1111路外环",
+      "source": "data\\raw\\1111路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1112路",
+      "source": "data\\raw\\1112路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1113路",
+      "source": "data\\raw\\1113路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1115路",
+      "source": "data\\raw\\1115路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1117路",
+      "source": "data\\raw\\1117路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1118路",
+      "source": "data\\raw\\1118路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1119路",
+      "source": "data\\raw\\1119路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1121路",
+      "source": "data\\raw\\1121路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1122路",
+      "source": "data\\raw\\1122路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1124路",
+      "source": "data\\raw\\1124路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1126路",
+      "source": "data\\raw\\1126路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1127路",
+      "source": "data\\raw\\1127路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1128路",
+      "source": "data\\raw\\1128路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1129路",
+      "source": "data\\raw\\1129路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1130路",
+      "source": "data\\raw\\1130路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1131路",
+      "source": "data\\raw\\1131路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1132路",
+      "source": "data\\raw\\1132路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1134路",
+      "source": "data\\raw\\1134路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1135路(环线)",
+      "source": "data\\raw\\1135路(环线).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1136路",
+      "source": "data\\raw\\1136路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1137路",
+      "source": "data\\raw\\1137路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1138路(单环线)",
+      "source": "data\\raw\\1138路(单环线).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1139路",
+      "source": "data\\raw\\1139路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1159路",
+      "source": "data\\raw\\1159路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1160路",
+      "source": "data\\raw\\1160路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1161路(环线)",
+      "source": "data\\raw\\1161路(环线).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1162路",
+      "source": "data\\raw\\1162路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1201路",
+      "source": "data\\raw\\1201路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1203路",
+      "source": "data\\raw\\1203路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1204路",
+      "source": "data\\raw\\1204路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1204路B线",
+      "source": "data\\raw\\1204路B线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1205路",
+      "source": "data\\raw\\1205路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1206路",
+      "source": "data\\raw\\1206路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1207路",
+      "source": "data\\raw\\1207路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1208路",
+      "source": "data\\raw\\1208路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1209路",
+      "source": "data\\raw\\1209路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1210路",
+      "source": "data\\raw\\1210路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1211路",
+      "source": "data\\raw\\1211路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1212路",
+      "source": "data\\raw\\1212路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1213路",
+      "source": "data\\raw\\1213路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1215路",
+      "source": "data\\raw\\1215路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1216路",
+      "source": "data\\raw\\1216路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1217路",
+      "source": "data\\raw\\1217路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1218路",
+      "source": "data\\raw\\1218路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1219路",
+      "source": "data\\raw\\1219路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1220路(单环线)",
+      "source": "data\\raw\\1220路(单环线).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1221路(高峰线)",
+      "source": "data\\raw\\1221路(高峰线).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1223路",
+      "source": "data\\raw\\1223路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1225路",
+      "source": "data\\raw\\1225路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1226路",
+      "source": "data\\raw\\1226路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1227路",
+      "source": "data\\raw\\1227路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1228路",
+      "source": "data\\raw\\1228路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1230路(桃浦便民巴士)",
+      "source": "data\\raw\\1230路(桃浦便民巴士).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1231路",
+      "source": "data\\raw\\1231路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1238路",
+      "source": "data\\raw\\1238路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1250路(71路支线1)",
+      "source": "data\\raw\\1250路(71路支线1).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1251路(71路支线2)",
+      "source": "data\\raw\\1251路(71路支线2).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1252路",
+      "source": "data\\raw\\1252路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1253路",
+      "source": "data\\raw\\1253路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1255路环线",
+      "source": "data\\raw\\1255路环线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1256路",
+      "source": "data\\raw\\1256路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1258路",
+      "source": "data\\raw\\1258路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1501路",
+      "source": "data\\raw\\1501路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1502路",
+      "source": "data\\raw\\1502路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1503路",
+      "source": "data\\raw\\1503路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1504路",
+      "source": "data\\raw\\1504路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1505路",
+      "source": "data\\raw\\1505路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1506路",
+      "source": "data\\raw\\1506路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1507路",
+      "source": "data\\raw\\1507路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1508路",
+      "source": "data\\raw\\1508路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1509路",
+      "source": "data\\raw\\1509路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1510路",
+      "source": "data\\raw\\1510路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1512路",
+      "source": "data\\raw\\1512路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1513路",
+      "source": "data\\raw\\1513路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1514路",
+      "source": "data\\raw\\1514路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1515路",
+      "source": "data\\raw\\1515路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1516路",
+      "source": "data\\raw\\1516路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 1,
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1517路",
+      "source": "data\\raw\\1517路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1518路内环",
+      "source": "data\\raw\\1518路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1518路外环",
+      "source": "data\\raw\\1518路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1519路",
+      "source": "data\\raw\\1519路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1520路",
+      "source": "data\\raw\\1520路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1552路",
+      "source": "data\\raw\\1552路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1600路",
+      "source": "data\\raw\\1600路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1601路",
+      "source": "data\\raw\\1601路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1602路",
+      "source": "data\\raw\\1602路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1603路",
+      "source": "data\\raw\\1603路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1604路",
+      "source": "data\\raw\\1604路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1605路",
+      "source": "data\\raw\\1605路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1606路",
+      "source": "data\\raw\\1606路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1607路",
+      "source": "data\\raw\\1607路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1608路",
+      "source": "data\\raw\\1608路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1609路",
+      "source": "data\\raw\\1609路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1610路",
+      "source": "data\\raw\\1610路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1611路",
+      "source": "data\\raw\\1611路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1612路",
+      "source": "data\\raw\\1612路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1650路",
+      "source": "data\\raw\\1650路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1651路",
+      "source": "data\\raw\\1651路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1652路",
+      "source": "data\\raw\\1652路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1653路",
+      "source": "data\\raw\\1653路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1655路",
+      "source": "data\\raw\\1655路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1656路",
+      "source": "data\\raw\\1656路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1657路上行",
+      "source": "data\\raw\\1657路上行.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1657路下行",
+      "source": "data\\raw\\1657路下行.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1658路",
+      "source": "data\\raw\\1658路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1659路",
+      "source": "data\\raw\\1659路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1660路",
+      "source": "data\\raw\\1660路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1661路",
+      "source": "data\\raw\\1661路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1662路",
+      "source": "data\\raw\\1662路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1663路",
+      "source": "data\\raw\\1663路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "枫泾1665路内环",
+      "source": "data\\raw\\枫泾1665路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "枫泾1665路外环",
+      "source": "data\\raw\\枫泾1665路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1666路内环",
+      "source": "data\\raw\\1666路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1666路外环",
+      "source": "data\\raw\\1666路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1668路",
+      "source": "data\\raw\\1668路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1669路",
+      "source": "data\\raw\\1669路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1670路",
+      "source": "data\\raw\\1670路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1671路内环",
+      "source": "data\\raw\\1671路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1671路外环",
+      "source": "data\\raw\\1671路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1672路内环",
+      "source": "data\\raw\\1672路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1672路外环",
+      "source": "data\\raw\\1672路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1673路",
+      "source": "data\\raw\\1673路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1674路",
+      "source": "data\\raw\\1674路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1675路/乐兴线",
+      "source": "data\\raw\\1675路\\乐兴线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1676路",
+      "source": "data\\raw\\1676路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1677路",
+      "source": "data\\raw\\1677路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "吕巷1678路",
+      "source": "data\\raw\\吕巷1678路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1679路",
+      "source": "data\\raw\\1679路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1680路",
+      "source": "data\\raw\\1680路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1681路",
+      "source": "data\\raw\\1681路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1682路",
+      "source": "data\\raw\\1682路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1683路A线",
+      "source": "data\\raw\\1683路A线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1683路B线",
+      "source": "data\\raw\\1683路B线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1684路",
+      "source": "data\\raw\\1684路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1685路(乐园环线)",
+      "source": "data\\raw\\1685路(乐园环线).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1686路",
+      "source": "data\\raw\\1686路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1711路",
+      "source": "data\\raw\\1711路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1712路",
+      "source": "data\\raw\\1712路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1713路",
+      "source": "data\\raw\\1713路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1721路",
+      "source": "data\\raw\\1721路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1731路(高峰线)",
+      "source": "data\\raw\\1731路(高峰线).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1801路",
+      "source": "data\\raw\\1801路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1802路(内环)",
+      "source": "data\\raw\\1802路(内环).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1802路(外环)",
+      "source": "data\\raw\\1802路(外环).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1803路",
+      "source": "data\\raw\\1803路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1804路",
+      "source": "data\\raw\\1804路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1805路",
+      "source": "data\\raw\\1805路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1806路",
+      "source": "data\\raw\\1806路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1807路",
+      "source": "data\\raw\\1807路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1808路",
+      "source": "data\\raw\\1808路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1809路",
+      "source": "data\\raw\\1809路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1810路",
+      "source": "data\\raw\\1810路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1811路",
+      "source": "data\\raw\\1811路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1812路",
+      "source": "data\\raw\\1812路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1813路",
+      "source": "data\\raw\\1813路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1814路",
+      "source": "data\\raw\\1814路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1815路",
+      "source": "data\\raw\\1815路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江1816路内环",
+      "source": "data\\raw\\松江1816路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江1816路外环",
+      "source": "data\\raw\\松江1816路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1817路",
+      "source": "data\\raw\\1817路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1820路",
+      "source": "data\\raw\\1820路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1821路",
+      "source": "data\\raw\\1821路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1823路",
+      "source": "data\\raw\\1823路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1826路",
+      "source": "data\\raw\\1826路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1840路",
+      "source": "data\\raw\\1840路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1840路(往九杜路方向)",
+      "source": "data\\raw\\1840路(往九杜路方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1841路",
+      "source": "data\\raw\\1841路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1842路",
+      "source": "data\\raw\\1842路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1843路",
+      "source": "data\\raw\\1843路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1845路",
+      "source": "data\\raw\\1845路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1845路区间",
+      "source": "data\\raw\\1845路区间.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1845路(15:00后)",
+      "source": "data\\raw\\1845路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1846路",
+      "source": "data\\raw\\1846路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1849路",
+      "source": "data\\raw\\1849路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1850路",
+      "source": "data\\raw\\1850路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "1851路",
+      "source": "data\\raw\\1851路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "万祥2路",
+      "source": "data\\raw\\万祥2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "三港线",
+      "source": "data\\raw\\三港线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "上嘉线",
+      "source": "data\\raw\\上嘉线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "上奉专线",
+      "source": "data\\raw\\上奉专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "上石线",
+      "source": "data\\raw\\上石线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "书院2路",
+      "source": "data\\raw\\书院2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "书院3路",
+      "source": "data\\raw\\书院3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "亭林一路",
+      "source": "data\\raw\\亭林一路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "亭林3路",
+      "source": "data\\raw\\亭林3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "亭林四路(1667路)",
+      "source": "data\\raw\\亭林四路(1667路).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "亭林5路",
+      "source": "data\\raw\\亭林5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "北蔡1路",
+      "source": "data\\raw\\北蔡1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "北蔡2路",
+      "source": "data\\raw\\北蔡2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "华新1路",
+      "source": "data\\raw\\华新1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "华新2路",
+      "source": "data\\raw\\华新2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "华新3路",
+      "source": "data\\raw\\华新3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "华新4路",
+      "source": "data\\raw\\华新4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "华新6路",
+      "source": "data\\raw\\华新6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "华新7路",
+      "source": "data\\raw\\华新7路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "华新8路",
+      "source": "data\\raw\\华新8路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南东专线",
+      "source": "data\\raw\\南东专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南南线",
+      "source": "data\\raw\\南南线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南团快线",
+      "source": "data\\raw\\南团快线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南园1路",
+      "source": "data\\raw\\南园1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南堡快线",
+      "source": "data\\raw\\南堡快线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南堡专线",
+      "source": "data\\raw\\南堡专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南堡二线",
+      "source": "data\\raw\\南堡二线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南堡支线",
+      "source": "data\\raw\\南堡支线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南建专线",
+      "source": "data\\raw\\南建专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南新专线",
+      "source": "data\\raw\\南新专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南松专线",
+      "source": "data\\raw\\南松专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南江专线",
+      "source": "data\\raw\\南江专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南海二线",
+      "source": "data\\raw\\南海二线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南海线",
+      "source": "data\\raw\\南海线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南牛线",
+      "source": "data\\raw\\南牛线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南牛线区间",
+      "source": "data\\raw\\南牛线区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南红专线",
+      "source": "data\\raw\\南红专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南航线",
+      "source": "data\\raw\\南航线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南裕专线",
+      "source": "data\\raw\\南裕专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南裕专线(陈家镇枢纽站)",
+      "source": "data\\raw\\南裕专线(陈家镇枢纽站).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南跃线",
+      "source": "data\\raw\\南跃线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南金线",
+      "source": "data\\raw\\南金线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南陆线",
+      "source": "data\\raw\\南陆线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南隆专线",
+      "source": "data\\raw\\南隆专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南龙专线",
+      "source": "data\\raw\\南龙专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南隆专线区间",
+      "source": "data\\raw\\南隆专线区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南风线",
+      "source": "data\\raw\\南风线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "南风线区间",
+      "source": "data\\raw\\南风线区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "合庆1路",
+      "source": "data\\raw\\合庆1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "周康4路",
+      "source": "data\\raw\\周康4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "周康5路",
+      "source": "data\\raw\\周康5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "嘉松线",
+      "source": "data\\raw\\嘉松线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡七线",
+      "source": "data\\raw\\堡七线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡四线",
+      "source": "data\\raw\\堡四线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡红线",
+      "source": "data\\raw\\堡红线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡红线(红卫站)",
+      "source": "data\\raw\\堡红线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡胜专线",
+      "source": "data\\raw\\堡胜专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡胜专线区间",
+      "source": "data\\raw\\堡胜专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡进线",
+      "source": "data\\raw\\堡进线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡陈专线",
+      "source": "data\\raw\\堡陈专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡陈中线",
+      "source": "data\\raw\\堡陈中线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "堡陈北线",
+      "source": "data\\raw\\堡陈北线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "夏阳1路",
+      "source": "data\\raw\\夏阳1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "外高桥4路",
+      "source": "data\\raw\\外高桥4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "大团2路",
+      "source": "data\\raw\\大团2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "大泥专线",
+      "source": "data\\raw\\大泥专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "奉卫线",
+      "source": "data\\raw\\奉卫线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "宣桥1路",
+      "source": "data\\raw\\宣桥1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "山阳一路",
+      "source": "data\\raw\\山阳一路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "山阳1路区间",
+      "source": "data\\raw\\山阳1路区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "山阳2路",
+      "source": "data\\raw\\山阳2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "山阳2路区间",
+      "source": "data\\raw\\山阳2路区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "崇明乡村3路",
+      "source": "data\\raw\\崇明乡村3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "崇明乡村6路",
+      "source": "data\\raw\\崇明乡村6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "航奉专线",
+      "source": "data\\raw\\航奉专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "廊下2路",
+      "source": "data\\raw\\廊下2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "廊下2路平湖山塘村",
+      "source": "data\\raw\\廊下2路平湖山塘村.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "廊下二路徐家楼",
+      "source": "data\\raw\\廊下二路徐家楼.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "廊下3路",
+      "source": "data\\raw\\廊下3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "廊下3路A线",
+      "source": "data\\raw\\廊下3路A线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "廊下3路B线",
+      "source": "data\\raw\\廊下3路B线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "张堰一路",
+      "source": "data\\raw\\张堰一路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "徐川专线",
+      "source": "data\\raw\\徐川专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "徐泾1路",
+      "source": "data\\raw\\徐泾1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "徐泾2路",
+      "source": "data\\raw\\徐泾2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "徐泾3路",
+      "source": "data\\raw\\徐泾3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "徐泾4路",
+      "source": "data\\raw\\徐泾4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "徐泾5路",
+      "source": "data\\raw\\徐泾5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新场1路",
+      "source": "data\\raw\\新场1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新场2路",
+      "source": "data\\raw\\新场2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新场3路",
+      "source": "data\\raw\\新场3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新场5路",
+      "source": "data\\raw\\新场5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新泾1路",
+      "source": "data\\raw\\新泾1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新泾1路区间",
+      "source": "data\\raw\\新泾1路区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新蓝专线",
+      "source": "data\\raw\\新蓝专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角1路",
+      "source": "data\\raw\\朱家角1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角1路(新华村)",
+      "source": "data\\raw\\朱家角1路(新华村).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角2路",
+      "source": "data\\raw\\朱家角2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角3路",
+      "source": "data\\raw\\朱家角3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角3路(泖溪路泖溪苑)",
+      "source": "data\\raw\\朱家角3路(泖溪路泖溪苑).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角4路",
+      "source": "data\\raw\\朱家角4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角5路",
+      "source": "data\\raw\\朱家角5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角6路",
+      "source": "data\\raw\\朱家角6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角7路",
+      "source": "data\\raw\\朱家角7路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角8路",
+      "source": "data\\raw\\朱家角8路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角9路",
+      "source": "data\\raw\\朱家角9路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱家角10路",
+      "source": "data\\raw\\朱家角10路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "朱松专线",
+      "source": "data\\raw\\朱松专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "乐朱线",
+      "source": "data\\raw\\乐朱线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松卫专线",
+      "source": "data\\raw\\松卫专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松卫线",
+      "source": "data\\raw\\松卫线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松新枫线",
+      "source": "data\\raw\\松新枫线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松朱线",
+      "source": "data\\raw\\松朱线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江1路",
+      "source": "data\\raw\\松江1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江2路内环",
+      "source": "data\\raw\\松江2路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江2路外环",
+      "source": "data\\raw\\松江2路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江3路内圈(谷阳路方向)",
+      "source": "data\\raw\\松江3路内圈(谷阳路方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江3路外圈(大学城方向)",
+      "source": "data\\raw\\松江3路外圈(大学城方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江4路",
+      "source": "data\\raw\\松江4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江5路",
+      "source": "data\\raw\\松江5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江6路",
+      "source": "data\\raw\\松江6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江7路",
+      "source": "data\\raw\\松江7路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江9路",
+      "source": "data\\raw\\松江9路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江11路",
+      "source": "data\\raw\\松江11路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江12路",
+      "source": "data\\raw\\松江12路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江13路",
+      "source": "data\\raw\\松江13路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江14路(新城区方向)",
+      "source": "data\\raw\\松江14路(新城区方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江14路(老城区方向)",
+      "source": "data\\raw\\松江14路(老城区方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江15路",
+      "source": "data\\raw\\松江15路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江16路",
+      "source": "data\\raw\\松江16路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江17路",
+      "source": "data\\raw\\松江17路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江18路",
+      "source": "data\\raw\\松江18路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江19路",
+      "source": "data\\raw\\松江19路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江20路",
+      "source": "data\\raw\\松江20路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江21路",
+      "source": "data\\raw\\松江21路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江22路",
+      "source": "data\\raw\\松江22路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江24路(广富林路方向)",
+      "source": "data\\raw\\松江24路(广富林路方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江24路(谷阳北路方向)",
+      "source": "data\\raw\\松江24路(谷阳北路方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江25路",
+      "source": "data\\raw\\松江25路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江26路",
+      "source": "data\\raw\\松江26路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江29路",
+      "source": "data\\raw\\松江29路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江32路",
+      "source": "data\\raw\\松江32路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江33路",
+      "source": "data\\raw\\松江33路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江34路(玉树路)",
+      "source": "data\\raw\\松江34路(玉树路).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江34路(环城路)",
+      "source": "data\\raw\\松江34路(环城路).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江39路",
+      "source": "data\\raw\\松江39路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江39路区间",
+      "source": "data\\raw\\松江39路区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 1,
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江40路(地铁1号口方向)",
+      "source": "data\\raw\\松江40路(地铁1号口方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江40路(地铁4号口方向)",
+      "source": "data\\raw\\松江40路(地铁4号口方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江41路",
+      "source": "data\\raw\\松江41路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江42路内圈(沪松公路方向)",
+      "source": "data\\raw\\松江42路内圈(沪松公路方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江42路外圈(涞寅路方向)",
+      "source": "data\\raw\\松江42路外圈(涞寅路方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江43路(地铁1号口方向)",
+      "source": "data\\raw\\松江43路(地铁1号口方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江43路(地铁4号口方向)",
+      "source": "data\\raw\\松江43路(地铁4号口方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江44路",
+      "source": "data\\raw\\松江44路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江45路内圈",
+      "source": "data\\raw\\松江45路内圈.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江45路外圈",
+      "source": "data\\raw\\松江45路外圈.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江46路南线",
+      "source": "data\\raw\\松江46路南线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江46路北线",
+      "source": "data\\raw\\松江46路北线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江48路",
+      "source": "data\\raw\\松江48路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江49路内环",
+      "source": "data\\raw\\松江49路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江49路外环",
+      "source": "data\\raw\\松江49路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江50路",
+      "source": "data\\raw\\松江50路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江51路",
+      "source": "data\\raw\\松江51路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江52路",
+      "source": "data\\raw\\松江52路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江53路",
+      "source": "data\\raw\\松江53路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江57路",
+      "source": "data\\raw\\松江57路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江60路",
+      "source": "data\\raw\\松江60路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江61路",
+      "source": "data\\raw\\松江61路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江65路",
+      "source": "data\\raw\\松江65路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江66路内圈(万达方向)",
+      "source": "data\\raw\\松江66路内圈(茸北方向).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江66路内圈(茸北方向)",
+      "source": "data\\raw\\松江66路内圈(茸北方向).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江68路",
+      "source": "data\\raw\\松江68路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江70路",
+      "source": "data\\raw\\松江70路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江71路",
+      "source": "data\\raw\\松江71路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江72路",
+      "source": "data\\raw\\松江72路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江75路",
+      "source": "data\\raw\\松江75路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江76路",
+      "source": "data\\raw\\松江76路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "non_one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江79路",
+      "source": "data\\raw\\松江79路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江80路",
+      "source": "data\\raw\\松江80路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江81路内环",
+      "source": "data\\raw\\松江81路内环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江81路外环",
+      "source": "data\\raw\\松江81路外环.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江83路",
+      "source": "data\\raw\\松江83路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江89路",
+      "source": "data\\raw\\松江89路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江90路",
+      "source": "data\\raw\\松江90路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江91路",
+      "source": "data\\raw\\松江91路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江92路",
+      "source": "data\\raw\\松江92路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江93路",
+      "source": "data\\raw\\松江93路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江94路",
+      "source": "data\\raw\\松江94路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江DZ13路",
+      "source": "data\\raw\\松江DZ13路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松江DZ14路",
+      "source": "data\\raw\\松江DZ14路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松莘线",
+      "source": "data\\raw\\松莘线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松莘线B线",
+      "source": "data\\raw\\松莘线B线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松莘线B线(辰花路区间)",
+      "source": "data\\raw\\松莘线B线(辰花路区间).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松青线",
+      "source": "data\\raw\\松青线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "枫泾1路",
+      "source": "data\\raw\\枫泾1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "枫泾2路",
+      "source": "data\\raw\\枫泾2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "乐枫线",
+      "source": "data\\raw\\枫泾七路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "江奉线",
+      "source": "data\\raw\\江奉线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "江平专线",
+      "source": "data\\raw\\江平专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "嘉定区江桥医院免费健康直通车",
+      "source": "data\\raw\\嘉定区江桥医院免费健康直通车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "沪南线",
+      "source": "data\\raw\\沪南线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "沪嘉专线",
+      "source": "data\\raw\\沪嘉专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "沪塘专线",
+      "source": "data\\raw\\沪塘专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "沪川线",
+      "source": "data\\raw\\沪川线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "沪朱高速定班线",
+      "source": "data\\raw\\沪朱高速定班线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "沪青高速专线",
+      "source": "data\\raw\\沪青高速专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "泥城1路",
+      "source": "data\\raw\\泥城1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "泥城2路",
+      "source": "data\\raw\\泥城2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "泥城4路",
+      "source": "data\\raw\\泥城4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "泥城5路",
+      "source": "data\\raw\\泥城5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "洋山专线",
+      "source": "data\\raw\\洋山专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "浦亭线",
+      "source": "data\\raw\\浦亭线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "海沈线",
+      "source": "data\\raw\\海沈线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "海航专线",
+      "source": "data\\raw\\海航专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "申川专线",
+      "source": "data\\raw\\申川专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "白鹤1路",
+      "source": "data\\raw\\白鹤1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "白鹤2路",
+      "source": "data\\raw\\白鹤2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "白鹤3路",
+      "source": "data\\raw\\白鹤3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "白鹤4路",
+      "source": "data\\raw\\白鹤4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "白鹤5路空调",
+      "source": "data\\raw\\白鹤5路空调.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "白鹤6路",
+      "source": "data\\raw\\白鹤6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "白鹤7路",
+      "source": "data\\raw\\白鹤7路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "石南专线",
+      "source": "data\\raw\\石南专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "石南专线区间",
+      "source": "data\\raw\\石南专线区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "祝桥2路",
+      "source": "data\\raw\\祝桥2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "祝桥2路区间",
+      "source": "data\\raw\\祝桥2路区间.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "non_one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "祝桥3路",
+      "source": "data\\raw\\祝桥3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "练塘1路",
+      "source": "data\\raw\\练塘1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "练塘2路",
+      "source": "data\\raw\\练塘2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "练塘3路",
+      "source": "data\\raw\\练塘3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "练塘4路",
+      "source": "data\\raw\\练塘4路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "练塘5路",
+      "source": "data\\raw\\练塘5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "练塘6路",
+      "source": "data\\raw\\练塘6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "老港1路",
+      "source": "data\\raw\\老港1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "保税区公交1号线/自贸区公交1号线",
+      "source": "data\\raw\\保税区公交1号线／自贸区公交1号线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "自贸区公交2号线",
+      "source": "data\\raw\\自贸区公交2号线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "保税区4号线/自贸区4号线",
+      "source": "data\\raw\\保税区4号线／自贸区4号线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "保税区5号线长线",
+      "source": "data\\raw\\保税区5号线长线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 1,
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "自贸区公交6号线",
+      "source": "data\\raw\\自贸区公交6号线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "芦潮港1路",
+      "source": "data\\raw\\芦潮港1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "花木2路",
+      "source": "data\\raw\\花木2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "莘金专线",
+      "source": "data\\raw\\莘金专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "虹桥枢纽4路",
+      "source": "data\\raw\\虹桥枢纽4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "虹桥枢纽5路",
+      "source": "data\\raw\\虹桥枢纽5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "虹桥枢纽6路",
+      "source": "data\\raw\\虹桥枢纽6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "虹桥枢纽6路B线",
+      "source": "data\\raw\\虹桥枢纽6路B线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "虹桥枢纽7路",
+      "source": "data\\raw\\虹桥枢纽7路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "虹练定班线",
+      "source": "data\\raw\\虹练定班线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "赵巷1路",
+      "source": "data\\raw\\赵巷1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "赵巷2路",
+      "source": "data\\raw\\赵巷2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "赵巷3路",
+      "source": "data\\raw\\赵巷3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "赵巷5路",
+      "source": "data\\raw\\华新5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "邵鹤线",
+      "source": "data\\raw\\邵鹤线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "重固1路",
+      "source": "data\\raw\\重固1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "重固2路",
+      "source": "data\\raw\\重固2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金山卫一路",
+      "source": "data\\raw\\金山卫一路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金山卫二路",
+      "source": "data\\raw\\金山卫二路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金山工业区一路",
+      "source": "data\\raw\\金山工业区一路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金山工业区二路",
+      "source": "data\\raw\\金山工业区二路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金泽1路",
+      "source": "data\\raw\\金泽1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金泽2路",
+      "source": "data\\raw\\金泽2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金泽3路",
+      "source": "data\\raw\\金泽3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金泽4路",
+      "source": "data\\raw\\金泽4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金泽5路",
+      "source": "data\\raw\\华新5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金泽6路",
+      "source": "data\\raw\\金泽6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "金泽7路",
+      "source": "data\\raw\\金泽7路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "陆安线(高速)",
+      "source": "data\\raw\\陆安线(高速).json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "陆安线(高速)B",
+      "source": "data\\raw\\陆安线(高速)B.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "陆家嘴金融城1路(环线)",
+      "source": "data\\raw\\陆家嘴金融城1路(环线).json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "陆家嘴金融城3路",
+      "source": "data\\raw\\陆家嘴金融城3路.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "陆家嘴金融城4路",
+      "source": "data\\raw\\陆家嘴金融城4路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青商线",
+      "source": "data\\raw\\青商线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青商线区间",
+      "source": "data\\raw\\青商线区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青小线",
+      "source": "data\\raw\\青小线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青村2线",
+      "source": "data\\raw\\青村2线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 1,
+        "non_one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦1路",
+      "source": "data\\raw\\青浦1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦2路",
+      "source": "data\\raw\\青浦2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦3路",
+      "source": "data\\raw\\青浦3路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦5路",
+      "source": "data\\raw\\青浦5路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦6路",
+      "source": "data\\raw\\青浦6路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦7路",
+      "source": "data\\raw\\青浦7路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦8路",
+      "source": "data\\raw\\青浦8路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦9路",
+      "source": "data\\raw\\青浦9路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦10路",
+      "source": "data\\raw\\青浦10路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦11路",
+      "source": "data\\raw\\青浦11路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦12路",
+      "source": "data\\raw\\青浦12路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦13路",
+      "source": "data\\raw\\青浦13路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦14路",
+      "source": "data\\raw\\青浦14路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦14路定班",
+      "source": "data\\raw\\青浦14路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 1,
+        "one_yuan": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦16路",
+      "source": "data\\raw\\青浦16路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦18路",
+      "source": "data\\raw\\青浦18路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦21路",
+      "source": "data\\raw\\青浦21路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦23路",
+      "source": "data\\raw\\青浦23路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦26路",
+      "source": "data\\raw\\青浦26路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦38路区间",
+      "source": "data\\raw\\青浦38路区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青纪线",
+      "source": "data\\raw\\青纪线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青蒸线",
+      "source": "data\\raw\\青蒸线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青蒸线夜班",
+      "source": "data\\raw\\青蒸线夜班.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青金线",
+      "source": "data\\raw\\青金线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青金线区间",
+      "source": "data\\raw\\青金线区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青金线定班",
+      "source": "data\\raw\\青金线定班.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "香花桥1路",
+      "source": "data\\raw\\香花桥1路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "香花桥2路",
+      "source": "data\\raw\\香花桥2路.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "新临专线",
+      "source": "data\\raw\\新临专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "老港定制班线",
+      "source": "data\\raw\\老港定制班线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "君莲地区便民班车",
+      "source": "data\\raw\\君莲地区便民班车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "银春地区便民班车",
+      "source": "data\\raw\\银春地区便民班车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "洋泾便民巴士",
+      "source": "data\\raw\\洋泾便民巴士.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "友好村便民班车",
+      "source": "data\\raw\\友好村便民班车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "医疗专线2号线",
+      "source": "data\\raw\\医疗服务专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "医疗服务专线",
+      "source": "data\\raw\\医疗服务专线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "上青线",
+      "source": "data\\raw\\上青线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "奉浦快线",
+      "source": "data\\raw\\奉浦快线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "青浦DZ9线",
+      "source": "data\\raw\\青浦DZ9线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "航头鹤沙社区卫生服务中心单环线班车",
+      "source": "data\\raw\\航头鹤沙社区卫生服务中心单环线班车.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "高东免费班车",
+      "source": "data\\raw\\高东免费班车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "红阳定班车",
+      "source": "data\\raw\\红阳定班车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "one_yuan": 2
+      },
+      "validation_errors": []
+    }
+  ]
+}
