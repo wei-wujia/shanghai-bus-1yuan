@@ -1,6 +1,7 @@
 # 上海 0/1 元公交地图
 
-> [打开在线地图](https://wei-wujia.github.io/shanghai-bus-1yuan/)
+> - [2026-11-24 版（最新）](https://wei-wujia.github.io/shanghai-bus-1yuan/)
+> - [2026-09-26 版](https://wei-wujia.github.io/shanghai-bus-1yuan/archive/2026-09-26/)
 
 以上海公交线路和站点为基础的交互式地图，重点展示票价为 0 元、固定 1 元，以及存在 1 元可乘区间的公交线路。
 
