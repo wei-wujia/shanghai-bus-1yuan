@@ -29,6 +29,8 @@ const state = {
 const palette = ['#008b83','#2677a8','#b66b15','#7456a6','#bc4969','#4d7f42'];
 const geometryCache = new WeakMap();
 const localApplicationHosts = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+// 全图站点归并半径：同名、异名、双向站点，只要相距 50 米内即视为同一大站。
+const PHYSICAL_MERGE_METERS = 50;
 
 // GitHub Pages 等静态托管环境无法写入本地录入文件，因此线上只展示地图。
 if (location.protocol !== 'file:' && !localApplicationHosts.has(location.hostname)) {
@@ -161,8 +163,8 @@ function buildPhysicalStopIndex() {
     else firstByAmapId.set(id, index);
   });
 
-  // 约 0.0001 度一个网格；只比较相邻网格，最终仍以球面距离 10 米为准。
-  const cellSize = 0.0001;
+  // 约 0.001 度一个网格；只比较相邻网格，最终仍以球面距离 50 米为准。
+  const cellSize = 0.001;
   const buckets = new Map();
   const bucketKey = (latitudeCell, longitudeCell) => `${latitudeCell},${longitudeCell}`;
   stops.forEach((stop, index) => {
@@ -174,7 +176,7 @@ function buildPhysicalStopIndex() {
         candidates.forEach(candidateIndex => {
           const candidate = stops[candidateIndex];
           if (candidate.amap_stop_id === stop.amap_stop_id) return;
-          if (distanceBetweenStops(stop, candidate) <= 10) union(index, candidateIndex);
+          if (distanceBetweenStops(stop, candidate) <= PHYSICAL_MERGE_METERS) union(index, candidateIndex);
         });
       }
     }
@@ -294,11 +296,11 @@ function drawNetwork() {
       }
     });
   });
-  state.stops.forEach(stop => {
+  state.physicalStops.forEach(stop => {
     if (!stop.overviewRoutes.size) return;
     L.circleMarker(displayLatLng(stop), {
       renderer: stopRenderer, pane:'networkStops', radius: 4.5, weight: 1, color: '#fff', fillColor: '#f4a62a', fillOpacity: .88
-    }).bindTooltip(stop.name, { className: 'stop-tip', direction: 'top' })
+    }).bindTooltip(stopDisplayName(stop), { className: 'stop-tip', direction: 'top' })
       .on('click', () => selectStop(stop)).addTo(stopLayer);
   });
 }
@@ -433,13 +435,26 @@ function selectRoute(route, originStop = null, navigation = null) {
   focusLayer.clearLayers();
   const interval = originStop ? reachableInterval(route, originStop) : null;
   const intervalMode = Boolean(originStop && interval?.annotated);
-  const fromIndex = intervalMode ? interval.originIndex : 0;
-  const toIndex = intervalMode ? interval.farthestIndex : route.stops.length - 1;
-  const visibleStops = route.stops.slice(fromIndex, toIndex + 1);
-  const points = intervalMode ? pointsForStopRange(route, fromIndex, toIndex) : routePoints(route);
+  const entry = fareEntry(route);
+  const visibleStops = intervalMode
+    ? route.stops.slice(interval.originIndex, interval.farthestIndex + 1)
+    : route.stops;
+  // 分段票价线路只绘制已标注的一元区间，未标注路段保持空白。
+  const ranges = intervalMode
+    ? [[interval.originIndex, interval.farthestIndex]]
+    : route.fare_type === 'starts_at_one' && entry
+      ? entry.visible_runs.map(run => [run.from_sequence - 1, run.to_sequence - 1])
+      : [[0, route.stops.length - 1]];
+  const segments = ranges
+    .map(([fromIndex, toIndex]) => fromIndex === 0 && toIndex === route.stops.length - 1
+      ? routePoints(route) : pointsForStopRange(route, fromIndex, toIndex))
+    .filter(points => points.length > 1);
+  const points = segments.flat();
   if (points.length > 1) {
     const routeColor = colorForRoute(route);
-    L.polyline(points, { renderer:focusRenderer, pane:'routeFocus', color: routeColor, weight: 7, opacity: .95, interactive:false }).addTo(focusLayer);
+    segments.forEach(segment => {
+      L.polyline(segment, { renderer:focusRenderer, pane:'routeFocus', color: routeColor, weight: 7, opacity: .95, interactive:false }).addTo(focusLayer);
+    });
     visibleStops.filter(s => s.latitude != null).forEach((s, i) => {
       L.circleMarker(displayLatLng(s), { renderer:focusRenderer, pane:'routeFocus', radius: i === 0 || i === visibleStops.length - 1 ? 6 : 4, color:routeColor, weight:2, fillColor:'#fff', fillOpacity:1, interactive:false })
         .bindTooltip(`${s.sequence}. ${s.name}`, { className:'stop-tip' }).addTo(focusLayer);
@@ -616,7 +631,7 @@ Promise.all([
     indexData(routes); drawNetwork();
     document.getElementById('route-count').textContent = routes.length.toLocaleString('zh-CN');
     document.getElementById('line-count').textContent = state.lines.size.toLocaleString('zh-CN');
-    document.getElementById('stop-count').textContent = state.stops.size.toLocaleString('zh-CN');
+    document.getElementById('stop-count').textContent = state.physicalStops.length.toLocaleString('zh-CN');
     document.getElementById('loading').classList.add('hidden');
     showAll();
     registerWebMcpTools();

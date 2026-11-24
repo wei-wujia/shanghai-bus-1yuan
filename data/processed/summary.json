@@ -1,18 +1,18 @@
 {
-  "candidate_lines": 602,
-  "raw_files_used": 599,
-  "accepted_directions": 1020,
+  "candidate_lines": 603,
+  "raw_files_used": 600,
+  "accepted_directions": 1022,
   "accepted_one_yuan_directions": 766,
-  "accepted_zero_yuan_directions": 52,
+  "accepted_zero_yuan_directions": 54,
   "accepted_starts_at_one_directions": 202,
   "line_status_counts": {
-    "matched": 592,
+    "matched": 593,
     "not_found": 10
   },
   "direction_price_counts": {
     "non_one_yuan": 210,
     "one_yuan": 764,
-    "zero_price": 52
+    "zero_price": 54
   },
   "lines": [
     {
@@ -5346,6 +5346,15 @@
       "matched_directions": 2,
       "price_categories": {
         "one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "燕南村免费接驳线",
+      "source": "data\\raw\\燕南村免费接驳线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
       },
       "validation_errors": []
     }
