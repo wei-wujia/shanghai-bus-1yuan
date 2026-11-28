@@ -1,0 +1,376 @@
+/* 地图与检索增强的样式补充：站点聚合气泡、检索分组、状态提示、移动端底部抽屉。
+ *
+ * 只做「追加」：桌面端几乎不改变原有外观；移动端样式全部挂在
+ * html[data-mp-sheet] 上，由 map-plus.js 在检测到窄屏时添加。
+ * 即使脚本未执行，页面仍是 styles.css 里的原始布局。
+ */
+
+/* ------------------------------------------------------------ 状态提示气泡 */
+.mp-status {
+  position: absolute;
+  z-index: 460;
+  left: 14px;
+  bottom: 14px;
+  max-width: min(440px, 62%);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(20, 40, 58, .9);
+  color: #fff;
+  font-size: .72rem;
+  line-height: 1.45;
+  box-shadow: 0 6px 20px rgba(20, 40, 58, .22);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .24s ease, transform .24s ease;
+  pointer-events: none;
+}
+.mp-status.visible { opacity: 1; transform: none; }
+
+/* --------------------------------------------------------- 站点聚合气泡 */
+.mp-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 139, 131, .92);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  box-shadow: 0 0 0 4px rgba(0, 139, 131, .16), 0 5px 14px rgba(20, 40, 58, .25);
+  transition: transform .12s ease, background .12s ease;
+  cursor: pointer;
+}
+.mp-cluster:hover { transform: scale(1.06); background: rgba(0, 107, 102, .96); }
+.mp-cluster-count { font-size: .72rem; line-height: 1; letter-spacing: -.02em; }
+
+/* --------------------------------------------------------- 检索结果分组 */
+.mp-group + .mp-group { border-top: 1px solid #eef2f4; }
+.mp-group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 12px 5px;
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.mp-group-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #eef4f5;
+  color: var(--teal-dark);
+  font-size: .64rem;
+  letter-spacing: 0;
+}
+.mp-group-hint {
+  margin-left: auto;
+  color: #9aabb5;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.mp-search-hint {
+  margin: 6px 12px 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: #fde3ee;
+  color: #8d1749;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.result-item.mp-result {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+}
+.mp-result .mp-type {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  border-radius: 6px;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.mp-type-line { background: #e2f2f0; color: var(--teal-dark); }
+.mp-type-stop { background: #fdf0d6; color: #8a5a00; }
+.mp-result strong {
+  grid-column: 2;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-result small {
+  grid-column: 2;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-positions {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #eef2f4;
+  color: #6f8190;
+  font-size: .62rem;
+  font-weight: 800;
+}
+.result-item.mp-active,
+.result-item.mp-result:focus-visible { background: #e9f7f5; outline: 2px solid rgba(0, 139, 131, .2); }
+.result-item.mp-empty { justify-content: flex-start; }
+.result-item.mp-empty small { white-space: normal; line-height: 1.5; }
+
+/* 抽屉把手：桌面端不显示 */
+.mp-sheet-handle { display: none; }
+
+/* --------------------------------------------------------- 移动端底部抽屉 */
+@media (max-width: 760px) {
+  html[data-mp-sheet] {
+    --mp-sheet-height: 88vh;
+    --mp-sheet-visible: 210px;
+  }
+  html[data-mp-sheet="half"] { --mp-sheet-visible: 56vh; }
+  html[data-mp-sheet="full"] { --mp-sheet-visible: 88vh; }
+
+  html[data-mp-sheet] body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  html[data-mp-sheet] .app-shell {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+  }
+  html[data-mp-sheet] .map-stage {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+  }
+
+  html[data-mp-sheet] .sidebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 800;
+    height: var(--mp-sheet-height);
+    max-height: var(--mp-sheet-height);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+    background: #fff;
+    box-shadow: 0 -16px 44px rgba(20, 40, 58, .22);
+    transition: transform .3s cubic-bezier(.32, .72, .24, 1);
+    will-change: transform;
+    touch-action: pan-y;
+  }
+  html[data-mp-sheet="peek"] .sidebar {
+    transform: translateY(calc(var(--mp-sheet-height) - var(--mp-sheet-visible)));
+  }
+  html[data-mp-sheet="half"] .sidebar {
+    transform: translateY(calc(var(--mp-sheet-height) - var(--mp-sheet-visible)));
+  }
+  html[data-mp-sheet="full"] .sidebar {
+    transform: translateY(0);
+  }
+  html[data-mp-sheet] .sidebar.mp-sheet-dragging { transition: none; }
+
+  /* 抽屉把手 */
+  html[data-mp-sheet] .mp-sheet-handle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    padding: 8px 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[data-mp-sheet] .mp-sheet-handle:active { cursor: grabbing; }
+  .mp-sheet-grip {
+    width: 46px;
+    height: 5px;
+    border-radius: 3px;
+    background: #d2dde2;
+    transition: background .2s ease;
+  }
+  html[data-mp-sheet] .mp-sheet-handle:hover .mp-sheet-grip,
+  html[data-mp-sheet] .mp-sheet-handle:focus-visible .mp-sheet-grip { background: #a9bcc5; }
+  .mp-sheet-title {
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    opacity: .8;
+  }
+  html[data-mp-sheet="full"] .mp-sheet-title { opacity: .35; }
+
+  /* 抽屉内容紧凑化：小屏优先保证检索和详情，概览数字与页脚让位 */
+  html[data-mp-sheet] .brand { padding: 8px 18px 6px; gap: 10px; }
+  html[data-mp-sheet] .brand-mark { width: 30px; height: 30px; border-radius: 9px; padding: 7px; }
+  html[data-mp-sheet] .brand h1 { font-size: 1.08rem; }
+  html[data-mp-sheet] .eyebrow { font-size: .58rem; letter-spacing: .12em; }
+  html[data-mp-sheet] .overview,
+  html[data-mp-sheet] .editor-entry,
+  html[data-mp-sheet] footer { display: none; }
+  html[data-mp-sheet] .search-panel { padding: 0 16px 12px; }
+  html[data-mp-sheet] .detail-panel {
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* 触控：更大的点击区域、去掉点按高亮 */
+  html[data-mp-sheet] button,
+  html[data-mp-sheet] .mode-tab,
+  html[data-mp-sheet] .result-item,
+  html[data-mp-sheet] .route-chip,
+  html[data-mp-sheet] .itinerary-card { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  html[data-mp-sheet] .mode-tabs { gap: 18px; margin-bottom: 8px; }
+  html[data-mp-sheet] .mode-tab { padding: 9px 2px 10px; }
+  html[data-mp-sheet] .search-box { height: 48px; }
+  html[data-mp-sheet] .search-box input { font-size: 16px; } /* 16px 起可避免 iOS 聚焦自动放大 */
+  /* 结果列表高度跟随抽屉露出高度，保证列表始终可滚动到底、不被屏幕裁掉 */
+  html[data-mp-sheet] .search-results {
+    max-height: min(46vh, calc(var(--mp-sheet-visible) - 196px));
+    min-height: 96px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  html[data-mp-sheet] .result-item.mp-result { min-height: 54px; padding: 10px 12px; }
+  html[data-mp-sheet] .result-item.mp-result strong { font-size: .95rem; }
+  html[data-mp-sheet] .back-button { min-height: 42px; }
+  html[data-mp-sheet] .route-chip,
+  html[data-mp-sheet] .stop-route-chip { min-height: 46px; padding: 10px 12px; }
+  html[data-mp-sheet] .endpoint-button { min-height: 46px; }
+  html[data-mp-sheet] .nearby-button { min-height: 52px; }
+  html[data-mp-sheet] .route-stop-button { min-height: 40px; }
+  html[data-mp-sheet] .nearby-stop-card { padding: 12px; }
+  html[data-mp-sheet] .trip-input-wrap input { height: 44px; font-size: 16px; }
+  html[data-mp-sheet] .trip-submit { height: 46px; }
+  html[data-mp-sheet] .trip-option select { height: 36px; }
+  html[data-mp-sheet] .trip-suggestions { max-height: 34vh; }
+
+  /* 地图控件抬到抽屉上方，避免被遮挡 */
+  html[data-mp-sheet] .leaflet-bottom { bottom: calc(var(--mp-sheet-visible) + 10px); transition: bottom .3s cubic-bezier(.32, .72, .24, 1); }
+  /* 抽屉完全展开时地图只剩顶部一条，缩放按钮与工具栏会挤在一起，直接收起 */
+  html[data-mp-sheet="full"] .leaflet-control-zoom,
+  html[data-mp-sheet="full"] .map-note { display: none; }
+  html[data-mp-sheet] .map-note { bottom: calc(var(--mp-sheet-visible) + 6px); }
+  /* 移动端把提示挪到左上：抽屉会遮住左下角，且这里不会和版权信息叠在一起 */
+  html[data-mp-sheet] .mp-status {
+    left: 12px;
+    right: auto;
+    top: 64px;
+    bottom: auto;
+    max-width: 58%;
+  }
+  html[data-mp-sheet="full"] .mp-status { display: none; }
+  html[data-mp-sheet] .map-toolbar { top: 12px; right: 12px; gap: 6px; }
+  html[data-mp-sheet] .tool-button { min-height: 40px; padding: 0 11px; font-size: .78rem; }
+}
+
+/* 横屏/矮屏：抽屉不要占满整屏，给地图留出视线 */
+@media (max-width: 760px) and (max-height: 520px) {
+  html[data-mp-sheet] {
+    --mp-sheet-height: 92vh;
+    --mp-sheet-visible: 150px;
+  }
+  html[data-mp-sheet="half"] { --mp-sheet-visible: 62vh; }
+  html[data-mp-sheet="full"] { --mp-sheet-visible: 92vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mp-sheet] .sidebar,
+  html[data-mp-sheet] .leaflet-bottom { transition: none; }
+  .mp-cluster { transition: none; }
+}
+
+/* ---------------------------------------------- 1 元可达范围（站点详情按钮 + 面板） */
+
+.yuan-reach-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #b9d6d3;
+  border-radius: 10px;
+  background: #f2fbfa;
+  color: var(--teal-dark);
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+.yuan-reach-button::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0, 139, 131, .16);
+}
+.yuan-reach-button > span { flex: 1 1 auto; font-size: .88rem; font-weight: 800; }
+.yuan-reach-button > small { flex: none; color: var(--muted); font-size: .72rem; white-space: nowrap; }
+.yuan-reach-button:hover:not(:disabled),
+.yuan-reach-button:focus-visible:not(:disabled) { border-color: var(--teal); background: #e4f6f4; outline: 2px solid rgba(0, 139, 131, .13); }
+.yuan-reach-button.active,
+.yuan-reach-button.active:hover:not(:disabled),
+.yuan-reach-button.active:focus-visible:not(:disabled) { border-color: var(--teal-dark); background: var(--teal); color: #fff; }
+.yuan-reach-button.active::before { background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+.yuan-reach-button.active > small { color: rgba(255, 255, 255, .86); }
+.yuan-reach-button:disabled { border-color: var(--line); background: #f4f6f7; color: var(--muted); cursor: not-allowed; }
+.yuan-reach-button:disabled::before { background: #b8c4ca; box-shadow: none; }
+
+.yuan-reach-panel { margin: -6px 0 14px; border: 1px solid #cfe4e1; border-radius: 12px; background: #f8fdfc; overflow: hidden; }
+.yuan-reach-head { padding: 10px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid #e2efed; }
+.yuan-reach-head strong { display: block; font-size: .86rem; }
+.yuan-reach-head small { display: block; margin-top: 2px; color: var(--muted); font-size: .71rem; }
+.yuan-reach-close { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #d7e5e3; border-radius: 8px; background: #fff; color: var(--muted); font-size: .78rem; cursor: pointer; }
+.yuan-reach-close:hover, .yuan-reach-close:focus-visible { border-color: var(--teal); color: var(--teal-dark); }
+.yuan-reach-list { max-height: 232px; overflow-y: auto; overscroll-behavior: contain; }
+.yuan-reach-row { width: 100%; padding: 9px 12px; display: grid; grid-template-columns: 10px minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 9px; border: 0; border-bottom: 1px solid #eef5f4; background: transparent; text-align: left; cursor: pointer; }
+.yuan-reach-row:last-child { border-bottom: 0; }
+.yuan-reach-row:hover, .yuan-reach-row:focus-visible { background: #eaf7f5; outline: none; }
+.yuan-reach-swatch { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9); }
+.yuan-reach-line, .yuan-reach-meta { min-width: 0; display: block; }
+.yuan-reach-line strong, .yuan-reach-meta strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+.yuan-reach-line small, .yuan-reach-meta small { display: block; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .69rem; }
+.yuan-reach-meta { text-align: right; }
+.yuan-reach-meta strong { color: var(--teal-dark); }
+.yuan-reach-note { margin: 0; padding: 8px 12px 10px; border-top: 1px solid #e2efed; color: var(--muted); font-size: .69rem; line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .yuan-reach-button { min-height: 52px; }
+  .yuan-reach-list { max-height: min(34vh, 240px); }
+  .yuan-reach-row { padding: 11px 12px; }
+  .yuan-reach-close { width: 34px; height: 34px; font-size: .9rem; }
+}
+
+/* 1 元高亮期间把站点气泡压到背景，突出可达范围（气泡仍可点击） */
+html[data-mp-reach] .mp-cluster, html[data-mp-reach] .mp-cluster-count { opacity: .3; }
+html[data-mp-reach] .mp-cluster { transition: opacity .2s; }

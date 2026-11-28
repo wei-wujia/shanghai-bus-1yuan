@@ -134,7 +134,7 @@ def main():
         os.remove(CACHE_FILE)
 
     print("\n" + "=" * 50)
-    print(f"爬取完成！")
+    print("爬取完成！")
     print(f"共获取站点: {len(all_stops)} 个")
     print(f"共获取线路: {len(all_lines)} 条")
     print(f"线路清单已保存: {LINE_SAVE_FILE}")

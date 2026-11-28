@@ -131,10 +131,19 @@ def parse_location(value: str) -> tuple[float, float] | None:
 
 
 def validate_route(route: dict[str, Any]) -> list[str]:
+    """原始高德候选方向的基础校验：站点、坐标、走向、票价字段。
+
+    校验不通过的方向不会进入 eligible_routes（fetch 里与 is_eligible_price
+    一起把关），所以这里新增的走向与票价检查能拦住“缺 polyline 被降级成
+    站点连线”“起步价大于总票价”这类数据质量问题。
+    """
     errors: list[str] = []
     stops = route.get("busstops") or []
     if not stops:
         errors.append("没有站点")
+    polyline = str(route.get("polylines") or route.get("polyline") or "").strip()
+    if not polyline:
+        errors.append("缺少线路走向（polylines）")
     for index, stop in enumerate(stops, 1):
         location = parse_location(stop.get("location", ""))
         if not stop.get("name"):
@@ -143,7 +152,29 @@ def validate_route(route: dict[str, Any]) -> list[str]:
             errors.append(f"第 {index} 站缺少有效坐标")
         elif not (-180 <= location[0] <= 180 and -90 <= location[1] <= 90):
             errors.append(f"第 {index} 站坐标超出合法经纬度范围: {stop.get('location')}")
+    basic = _parse_price(route.get("basic_price"))
+    total = _parse_price(route.get("total_price"))
+    if route.get("basic_price") and basic is None:
+        errors.append(f"起步价不是数字: {route.get('basic_price')}")
+    if route.get("total_price") and total is None:
+        errors.append(f"总票价不是数字: {route.get('total_price')}")
+    if basic is not None and basic < 0:
+        errors.append(f"起步价为负数: {route.get('basic_price')}")
+    if total is not None and total < 0:
+        errors.append(f"总票价为负数: {route.get('total_price')}")
+    if basic is not None and total is not None and basic > total:
+        errors.append(f"起步价 {route.get('basic_price')} 大于总票价 {route.get('total_price')}")
     return errors
+
+
+def _parse_price(value: Any) -> float | None:
+    """票价字段转数字；缺失返回 None，无法解析抛回给调用方判为错误。"""
+    if value is None or value == "":
+        return None
+    try:
+        return float(str(value).strip())
+    except (TypeError, ValueError):
+        return None
 
 
 def price_category(route: dict[str, Any]) -> str:
@@ -182,6 +213,28 @@ def fare_type(route: dict[str, Any], query: str = "") -> str:
         return "starts_at_one"
     return "other"
 
+
+# ===================== 票价人工修正注册表（唯一入口） =====================
+#
+# 两层口径，按需选用，都集中在本文件，避免“同名不同义”的两套表各自蔓延：
+#
+# 1) FARE_OVERRIDES_BY_ID：按高德线路 ID 在 interpret_amap_response（fetch）里
+#    改写候选 dict——修正值会写进 data/raw 原始文件，并被 raw_signature 感知
+#    （改这里会触发该线路的重抓比对）。仅用于必须从源头改的场景（如高德把
+#    同名线路的两个方向标错）。
+#
+# 2) FARE_OVERRIDES / FARE_ROUTE_OVERRIDES：按清单线路名（或 清单名 + 高德
+#    方向 ID）在 serialize_route 输出层生效，raw 保留高德原始值并写入
+#    original_* 字段。日常新增修正优先用这一层；同名线路只有一个方向错时
+#    用 FARE_ROUTE_OVERRIDES。
+#
+# 修改任一层后重跑相关线路的抓取即可；两层同时命中同一条方向时，ID 层先改
+# raw、名称层再在输出层覆盖，以名称层的值（含 original_* 记录）为准。
+
+FARE_OVERRIDES_BY_ID = {
+    # 松莘线区间反向（900000155490）被高德错标为 1-9 元，实际两方向均为 1-3 元。
+    "900000155490": ("1", "3"),
+}
 
 FARE_OVERRIDES = {
     # 高德原始总票价为 0；经人工查证后按 1 元起步、最高 5 元展示。

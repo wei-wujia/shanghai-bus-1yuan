@@ -9,6 +9,22 @@ const state = { routes: [], filteredLines: [], route: null, answers: {} };
 
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
 function routeKey(route) { return `fare-v1:${route.amap_line_id}`; }
+function loadAnswers(route) {
+  try {
+    return JSON.parse(localStorage.getItem(routeKey(route)) || '{}') || {};
+  } catch (error) {
+    // localStorage 被污染时清掉坏数据重新开始，不能让整页打不开。
+    try { localStorage.removeItem(routeKey(route)); } catch (cleanupError) { /* 忽略 */ }
+    return {};
+  }
+}
+function persistAnswers() {
+  try {
+    localStorage.setItem(routeKey(state.route), JSON.stringify(state.answers));
+  } catch (error) {
+    toast('浏览器本地存储不可用，刷新后本次录入可能丢失');
+  }
+}
 function lineNames() { return [...new Set(state.routes.map(r => r.source_line_name))].sort((a,b) => a.localeCompare(b,'zh-CN')); }
 function toast(message) { els.toast.textContent=message; els.toast.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>els.toast.classList.remove('show'),1800); }
 
@@ -28,7 +44,7 @@ function fillDirections() {
 function chooseRoute() {
   const routes=state.routes.filter(r=>r.source_line_name===els.line.value);
   state.route=routes[Number(els.direction.value)] || null;
-  state.answers=state.route ? JSON.parse(localStorage.getItem(routeKey(state.route)) || '{}') : {};
+  state.answers=state.route ? loadAnswers(state.route) : {};
   if (state.route) {
     let cleaned=false;
     Object.keys(state.answers).forEach(key=>{
@@ -37,11 +53,11 @@ function chooseRoute() {
         delete state.answers[key]; cleaned=true;
       }
     });
-    if (cleaned) localStorage.setItem(routeKey(state.route),JSON.stringify(state.answers));
+    if (cleaned) persistAnswers();
   }
   render();
 }
-function save() { if (!state.route) return; localStorage.setItem(routeKey(state.route),JSON.stringify(state.answers)); updateProgress(); }
+function save() { if (!state.route) return; persistAnswers(); updateProgress(); }
 function setAnswer(originIndex,destinationIndex) {
   if (!state.route || destinationIndex <= originIndex || destinationIndex >= state.route.stops.length) return;
   state.answers[originIndex]=destinationIndex; save(); renderRows();
@@ -114,7 +130,7 @@ async function exportTxt() {
     const response=await fetch('/api/fare-entry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line_name:route.source_line_name,end_stop:route.end_stop,content})});
     const result=await response.json();
     if (!response.ok || !result.ok) throw new Error(result.error||'保存失败');
-    toast(`已保存到 processed：${result.filename}`);
+    toast(result.rebuild_error ? `已保存，但地图数据重建失败：${result.rebuild_error}` : `已保存到 processed：${result.filename}`);
   } catch (error) {
     const blob=new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'});
     const link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download=safeFilename(`${route.source_line_name} 方向：${route.end_stop}.txt`); link.click(); URL.revokeObjectURL(link.href);
@@ -125,7 +141,8 @@ async function exportTxt() {
 els.search.addEventListener('input',fillLineSelect); els.line.addEventListener('change',fillDirections); els.direction.addEventListener('change',chooseRoute); els.export.addEventListener('click',exportTxt);
 els.clear.addEventListener('click',()=>{ if(state.route && confirm('清空当前方向的全部录入内容？')) { state.answers={}; save(); renderRows(); toast('已清空当前方向'); }});
 
-const dataVersion=new URLSearchParams(window.location.search).get('data')||Date.now().toString();
-fetch(`./data/eligible_routes.json?v=${encodeURIComponent(dataVersion)}`,{cache:'no-store'}).then(r=>r.json()).then(routes=>{
+const dataVersion=new URLSearchParams(window.location.search).get('data')||'';
+const dataQuery=dataVersion?`?v=${encodeURIComponent(dataVersion)}`:'';
+fetch(`./data/eligible_routes.json${dataQuery}`,{cache:'no-cache'}).then(r=>r.json()).then(routes=>{
   state.routes=routes.filter(r=>r.fare_type==='starts_at_one'); fillLineSelect();
-}).catch(()=>{ els.rows.innerHTML='<div class="empty">数据载入失败，请确认本地服务正在运行。</div>'; });
+}).catch(()=>{ els.rows.innerHTML='<div class="empty">数据载入失败，请确认本地服务正在运行。<button type="button" onclick="location.reload()">重试加载</button></div>'; });

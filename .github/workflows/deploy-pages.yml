@@ -28,20 +28,72 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+
+      - name: Install Python dependencies
+        # 安装锁定版本（requirements.txt 是范围约束，lock 由它解析生成；
+        # requirements-dev.txt 是 ruff 等开发工具）。
+        run: pip install -r requirements.lock.txt -r requirements-dev.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
 
       - name: Sync current processed data into the static site
-        run: python bus_visualization/sync_data.py
+        run: python bus_visualization/sync_data.py --strict-index
 
-      - name: Check out 2026-09-26 archive
-        uses: actions/checkout@v6
-        with:
-          ref: v1-2026-09
-          path: archive-src
+      - name: Verify map index matches the synced data
+        run: python tools/build_map_index.py --check
 
-      - name: Add 2026-09-26 archive to site
+      - name: Run data pipeline unit tests
+        # test_amap_api（候选匹配/票价校验）与 test_request_amap（统一请求封装）
+        # 一并纳入，新增测试模块后记得同步这份清单。
+        run: python -m unittest tests.test_fare_intervals tests.test_data_maintain tests.test_fetch_refresh tests.test_map_exclusions tests.test_build_polyline tests.test_amap_api tests.test_request_amap -v
+
+      - name: Establish change baseline from HEAD
+        # 用本次提交里的线路数据当基线，让 check 顺带产出“这次部署改了哪些线路”
+        # 的变更清单；快照只存在 CI 工作区，不入库。
+        run: python tools/data_maintain.py snapshot --from-git HEAD
+
+      - name: Check 1-yuan interval annotation consistency and route changes
+        # check = 标注校验（--strict：有错误阻断部署）+ 与 HEAD 基线的改线比对
+        # （只产出 reports/变更清单.md，不阻断）。反向对称性与单调性属正常现象，
+        # 默认不检查（需要时加 --check-symmetry / --check-monotonic）。
+        run: python tools/data_maintain.py check --strict
+
+      - name: Run front-end unit tests
+        # npm test 自动发现 tests/**/*.test.mjs（Node 22+ 支持 glob），
+        # 新增测试文件不再需要手改这份清单。
+        run: npm test
+
+      - name: Lint code (ruff + eslint)
+        # ruff 来自 requirements-dev.txt，eslint 来自 package.json devDependencies。
+        # 规则刻意保守（见 pyproject.toml / eslint.config.mjs），只拦真错误。
         run: |
-          mkdir -p bus_visualization/dist/archive/2026-09-26
-          cp -R archive-src/bus_visualization/dist/. bus_visualization/dist/archive/2026-09-26/
+          npm ci
+          npm run lint:py
+          npm run lint:js
+
+      - name: Add historical archives to site
+        # 归档清单：每行一个「日期=tag」。新增历史版本时在这里加一行即可，
+        # 不再需要同时改 checkout、mkdir、cp 三处。
+        env:
+          ARCHIVES: |
+            2026-09-26=v1-2026-09
+            2026-11-24=v1-2026-11
+        run: |
+          echo "$ARCHIVES" | while IFS='=' read -r date ref; do
+            [ -z "$ref" ] && continue
+            git fetch --depth=1 origin "refs/tags/${ref}:refs/tags/${ref}"
+            mkdir -p "bus_visualization/dist/archive/${date}"
+            git archive "${ref}" bus_visualization/dist | tar -x -C "bus_visualization/dist/archive/${date}" --strip-components=2
+          done
+
+      - name: Sync asset version pins to content fingerprints
+        # 兜底：改了 JS 忘跑 bump 脚本时，部署前自动把 ?v= 对齐到内容指纹。
+        run: python tools/bump_asset_versions.py
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

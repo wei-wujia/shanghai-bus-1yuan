@@ -11,12 +11,48 @@ __pycache__/
 .venv/
 venv/
 
+# Node 依赖（eslint 等开发工具；package-lock.json 入库锁定版本）
+node_modules/
+
 # 抓取断点、临时文件与日志
 tmp/
 *.tmp
 *.log
 data/fetch_detail_cache.json
 data/stops_lines_cache.json
+
+# 强制重抓时的中间目录：_next 存待比对的新响应，_backup 存覆盖前的旧文件
+data/raw/_next/
+data/raw/_backup/
+
+# 地图前端的轻量索引与按线路走向（由 tools/build_map_index.py 生成）
+# 部署流程会先运行 bus_visualization/sync_data.py 重建，无需入库；
+# dist/data 下的四个同步 JSON（eligible/fare_intervals/review/unannotated）
+# 同理：它们是 data/processed 的部署副本，CI 每次部署前重新同步，
+# 入库只会制造双源与 10MB 级 diff。本地预览/测试前先跑 sync_data.py。
+bus_visualization/dist/data/*.json
+bus_visualization/dist/data/map/
+
+# 改线监测的基线快照（由 tools/data_maintain.py snapshot 生成）
+# 快照可以随时从 git 历史重建：python tools/data_maintain.py snapshot --from-git <ref>
+data/snapshots/
+
+# 区间自动迁移的待确认产物（确认后再用 --apply 覆盖人工录入文件）
+一元起步线路区间录入/migrated/
+
+# 历次报告归档（每次重新生成报告时自动归档上一份）
+reports/history/
+# 本地生成的报告正文（tools/data_maintain.py 随时可重新生成）
+reports/*.md
+
+data/processed/annotation_issues.json
+data/processed/migration_plan.json
+data/processed/route_changes.json
+data/processed/refresh_summary.json
+
+# 本机工具的内部工作目录
+.workbuddy/
+.zwork/
 
 # 本机系统文件
 .DS_Store

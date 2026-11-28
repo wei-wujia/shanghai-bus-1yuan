@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py312"
+# 数据产物、抓取缓存与本机目录不参与扫描。
+extend-exclude = ["data", "tmp", ".workbuddy", ".zwork", "node_modules"]
+
+[tool.ruff.lint]
+# 保守集合：pyflakes（F）+ pycodestyle 错误级子集（E4/E7/E9）。导入排序、
+# 命名风格、pyupgrade 建议等不在无构建工作流的检查范围，避免修改噪音。
+select = ["E4", "E7", "E9", "F"]
+# E402（模块级 import 不在文件顶部）：tools/、tests/ 与多个入口脚本先做
+# sys.path 引导再 import，是本仓库的既有布局，全局豁免。
+ignore = ["E402"]

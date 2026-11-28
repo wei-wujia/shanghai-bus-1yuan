@@ -1,9 +1,9 @@
 {
   "version": 1,
   "variable_fare_direction_count": 202,
-  "annotated_direction_count": 134,
-  "unannotated_direction_count": 68,
-  "unannotated_line_count": 35,
+  "annotated_direction_count": 136,
+  "unannotated_direction_count": 66,
+  "unannotated_line_count": 33,
   "lines": [
     {
       "line_name": "南东专线",
@@ -698,36 +698,6 @@
           "end_stop": "堡镇汽车站",
           "stop_count": 52,
           "expected_txt": "堡陈北线 方向：堡镇汽车站.txt"
-        }
-      ]
-    },
-    {
-      "line_name": "崇明乡村3路",
-      "missing_direction_count": 1,
-      "directions": [
-        {
-          "route_key": "崇明乡村3路|310100012742",
-          "amap_line_id": "310100012742",
-          "direction": "油桥路--人民村",
-          "start_stop": "油桥路",
-          "end_stop": "人民村",
-          "stop_count": 20,
-          "expected_txt": "崇明乡村3路 方向：人民村.txt"
-        }
-      ]
-    },
-    {
-      "line_name": "崇明乡村6路",
-      "missing_direction_count": 1,
-      "directions": [
-        {
-          "route_key": "崇明乡村6路|310100017355",
-          "amap_line_id": "310100017355",
-          "direction": "西沙湿地--建桥西桥",
-          "start_stop": "西沙湿地",
-          "end_stop": "建桥西桥",
-          "stop_count": 18,
-          "expected_txt": "崇明乡村6路 方向：建桥西桥.txt"
         }
       ]
     },

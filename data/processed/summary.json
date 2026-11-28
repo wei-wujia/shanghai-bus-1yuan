@@ -1,18 +1,18 @@
 {
-  "candidate_lines": 603,
+  "candidate_lines": 600,
   "raw_files_used": 600,
-  "accepted_directions": 1022,
+  "accepted_directions": 1036,
   "accepted_one_yuan_directions": 766,
-  "accepted_zero_yuan_directions": 54,
+  "accepted_zero_yuan_directions": 68,
   "accepted_starts_at_one_directions": 202,
   "line_status_counts": {
-    "matched": 593,
-    "not_found": 10
+    "matched": 599,
+    "not_found": 1
   },
   "direction_price_counts": {
-    "non_one_yuan": 210,
+    "non_one_yuan": 204,
     "one_yuan": 764,
-    "zero_price": 54
+    "zero_price": 68
   },
   "lines": [
     {
@@ -2493,15 +2493,6 @@
       "validation_errors": []
     },
     {
-      "line_name": "三港线",
-      "source": "data\\raw\\三港线.json",
-      "matched_directions": 2,
-      "price_categories": {
-        "non_one_yuan": 2
-      },
-      "validation_errors": []
-    },
-    {
       "line_name": "上嘉线",
       "source": "data\\raw\\上嘉线.json",
       "matched_directions": 2,
@@ -2862,15 +2853,6 @@
       "validation_errors": []
     },
     {
-      "line_name": "南陆线",
-      "source": "data\\raw\\南陆线.json",
-      "matched_directions": 2,
-      "price_categories": {
-        "non_one_yuan": 2
-      },
-      "validation_errors": []
-    },
-    {
       "line_name": "南隆专线",
       "source": "data\\raw\\南隆专线.json",
       "matched_directions": 2,
@@ -3128,24 +3110,6 @@
       "matched_directions": 2,
       "price_categories": {
         "one_yuan": 2
-      },
-      "validation_errors": []
-    },
-    {
-      "line_name": "崇明乡村3路",
-      "source": "data\\raw\\崇明乡村3路.json",
-      "matched_directions": 2,
-      "price_categories": {
-        "non_one_yuan": 2
-      },
-      "validation_errors": []
-    },
-    {
-      "line_name": "崇明乡村6路",
-      "source": "data\\raw\\崇明乡村6路.json",
-      "matched_directions": 2,
-      "price_categories": {
-        "non_one_yuan": 2
       },
       "validation_errors": []
     },
@@ -4755,7 +4719,7 @@
     },
     {
       "line_name": "赵巷5路",
-      "source": "data\\raw\\华新5路.json",
+      "source": "data\\raw\\赵巷5路.json",
       "matched_directions": 2,
       "price_categories": {
         "one_yuan": 2
@@ -4863,7 +4827,7 @@
     },
     {
       "line_name": "金泽5路",
-      "source": "data\\raw\\华新5路.json",
+      "source": "data\\raw\\金泽5路.json",
       "matched_directions": 2,
       "price_categories": {
         "one_yuan": 2
@@ -5355,6 +5319,96 @@
       "matched_directions": 2,
       "price_categories": {
         "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "龙华医院上南航头线",
+      "source": "data\\raw\\南航线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "龙华医院惠南航头线",
+      "source": "data\\raw\\南航线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "松莘线区间",
+      "source": "data\\raw\\松莘线区间.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "non_one_yuan": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "P4-T1-T2穿梭巴士",
+      "source": "data\\raw\\P4-T1-T2穿梭巴士.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "欢乐谷免费接驳线",
+      "source": "data\\raw\\欢乐谷免费接驳线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "玛雅接驳车",
+      "source": "data\\raw\\玛雅接驳车.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "佛罗伦萨小镇接驳线",
+      "source": "data\\raw\\佛罗伦萨小镇接驳线.json",
+      "matched_directions": 2,
+      "price_categories": {
+        "zero_price": 2
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "沪东工作日早高峰定制班车",
+      "source": "data\\raw\\沪东工作日早高峰定制班车.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "漕河泾开发区班车B线",
+      "source": "data\\raw\\漕河泾开发区班车B线.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
+      },
+      "validation_errors": []
+    },
+    {
+      "line_name": "文旅接驳专线GATEM班车",
+      "source": "data\\raw\\文旅接驳专线GATEM班车.json",
+      "matched_directions": 1,
+      "price_categories": {
+        "zero_price": 1
       },
       "validation_errors": []
     }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "annotated_direction_count": 134,
+  "annotated_direction_count": 136,
   "directions": [
     {
       "route_key": "上嘉线|310100017096",
@@ -8656,14 +8656,14 @@
         {
           "sequence": 40,
           "name": "浦三路齐河路",
-          "farthest_sequence": 42,
-          "farthest_stop": "浦东南路浦三路"
+          "farthest_sequence": 43,
+          "farthest_stop": "陆家浜路跨龙路"
         },
         {
           "sequence": 41,
           "name": "浦三路东方路",
-          "farthest_sequence": 42,
-          "farthest_stop": "浦东南路浦三路"
+          "farthest_sequence": 43,
+          "farthest_stop": "陆家浜路跨龙路"
         },
         {
           "sequence": 42,
@@ -8832,20 +8832,20 @@
         {
           "sequence": 9,
           "name": "浦东南路浦三路",
-          "farthest_sequence": null,
-          "farthest_stop": null
+          "farthest_sequence": 18,
+          "farthest_stop": "莲园路沪南路"
         },
         {
           "sequence": 10,
           "name": "南码头路浦东南路",
-          "farthest_sequence": null,
-          "farthest_stop": null
+          "farthest_sequence": 20,
+          "farthest_stop": "高科西路白杨路"
         },
         {
           "sequence": 11,
           "name": "东方路浦三路",
-          "farthest_sequence": null,
-          "farthest_stop": null
+          "farthest_sequence": 21,
+          "farthest_stop": "高科西路莲溪路"
         },
         {
           "sequence": 12,
@@ -8868,20 +8868,20 @@
         {
           "sequence": 15,
           "name": "北艾路下南路",
-          "farthest_sequence": 25,
-          "farthest_stop": "高科中路科苑路"
+          "farthest_sequence": 24,
+          "farthest_stop": "高科中路景明路"
         },
         {
           "sequence": 16,
           "name": "莲园路锦绣路",
-          "farthest_sequence": 26,
-          "farthest_stop": "高科中路藿香路"
+          "farthest_sequence": 25,
+          "farthest_stop": "高科中路科苑路"
         },
         {
           "sequence": 17,
           "name": "莲园路博华路",
-          "farthest_sequence": 26,
-          "farthest_stop": "高科中路藿香路"
+          "farthest_sequence": 25,
+          "farthest_stop": "高科中路科苑路"
         },
         {
           "sequence": 18,
@@ -8892,8 +8892,8 @@
         {
           "sequence": 19,
           "name": "高科西路沪南路",
-          "farthest_sequence": 27,
-          "farthest_stop": "高科中路哈雷路"
+          "farthest_sequence": 28,
+          "farthest_stop": "高科中路紫薇路"
         },
         {
           "sequence": 20,
@@ -8928,8 +8928,8 @@
         {
           "sequence": 25,
           "name": "高科中路科苑路",
-          "farthest_sequence": 34,
-          "farthest_stop": "张江路华夏中路"
+          "farthest_sequence": 35,
+          "farthest_stop": "华夏中路孙环路"
         },
         {
           "sequence": 26,
@@ -8940,32 +8940,32 @@
         {
           "sequence": 27,
           "name": "高科中路哈雷路",
-          "farthest_sequence": 37,
-          "farthest_stop": "华夏东路孙新路"
+          "farthest_sequence": 36,
+          "farthest_stop": "华夏东路孙弘路"
         },
         {
           "sequence": 28,
           "name": "高科中路紫薇路",
-          "farthest_sequence": 37,
-          "farthest_stop": "华夏东路孙新路"
+          "farthest_sequence": 36,
+          "farthest_stop": "华夏东路孙弘路"
         },
         {
           "sequence": 29,
           "name": "紫薇路高斯路",
-          "farthest_sequence": 38,
-          "farthest_stop": "华夏东路唐陆公路"
+          "farthest_sequence": 37,
+          "farthest_stop": "华夏东路孙新路"
         },
         {
           "sequence": 30,
           "name": "紫薇路张江路",
-          "farthest_sequence": 38,
-          "farthest_stop": "华夏东路唐陆公路"
+          "farthest_sequence": 37,
+          "farthest_stop": "华夏东路孙新路"
         },
         {
           "sequence": 31,
           "name": "张江路高科中路",
-          "farthest_sequence": 39,
-          "farthest_stop": "华夏东路德川路"
+          "farthest_sequence": 38,
+          "farthest_stop": "华夏东路唐陆公路"
         },
         {
           "sequence": 32,
@@ -8982,8 +8982,8 @@
         {
           "sequence": 34,
           "name": "张江路华夏中路",
-          "farthest_sequence": 41,
-          "farthest_stop": "华夏东路妙境路"
+          "farthest_sequence": 42,
+          "farthest_stop": "妙境路新德路"
         },
         {
           "sequence": 35,
@@ -8994,14 +8994,14 @@
         {
           "sequence": 36,
           "name": "华夏东路孙弘路",
-          "farthest_sequence": 44,
-          "farthest_stop": "川沙路新源路"
+          "farthest_sequence": 45,
+          "farthest_stop": "川沙路南桥路"
         },
         {
           "sequence": 37,
           "name": "华夏东路孙新路",
-          "farthest_sequence": 44,
-          "farthest_stop": "川沙路新源路"
+          "farthest_sequence": 46,
+          "farthest_stop": "川环南路川沙路"
         },
         {
           "sequence": 38,
@@ -9018,68 +9018,68 @@
         {
           "sequence": 40,
           "name": "华夏东路华东路",
-          "farthest_sequence": 49,
-          "farthest_stop": "绣川路川沙路"
+          "farthest_sequence": 48,
+          "farthest_stop": "川周公路绣川路"
         },
         {
           "sequence": 41,
           "name": "华夏东路妙境路",
-          "farthest_sequence": 50,
-          "farthest_stop": "绣川路妙境路"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 42,
           "name": "妙境路新德路",
-          "farthest_sequence": 50,
-          "farthest_stop": "绣川路妙境路"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 43,
           "name": "新德路川沙路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 44,
           "name": "川沙路新源路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 45,
           "name": "川沙路南桥路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 46,
           "name": "川环南路川沙路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 47,
           "name": "川环南路保健路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 48,
           "name": "川周公路绣川路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": 49,
+          "farthest_stop": "绣川路川沙路"
         },
         {
           "sequence": 49,
           "name": "绣川路川沙路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": null,
+          "farthest_stop": null
         },
         {
           "sequence": 50,
           "name": "绣川路妙境路",
-          "farthest_sequence": 51,
-          "farthest_stop": "川沙客运站"
+          "farthest_sequence": null,
+          "farthest_stop": null
         },
         {
           "sequence": 51,
@@ -9137,14 +9137,12 @@
         46,
         47,
         48,
-        49,
-        50,
-        51
+        49
       ],
       "visible_runs": [
         {
           "from_sequence": 1,
-          "to_sequence": 51
+          "to_sequence": 49
         }
       ]
     },
@@ -19272,6 +19270,275 @@
         {
           "from_sequence": 1,
           "to_sequence": 23
+        }
+      ]
+    },
+    {
+      "route_key": "松莘线区间|900000155491",
+      "source_line_name": "松莘线区间",
+      "amap_line_id": "900000155491",
+      "direction": "明兴路申浜路--外环路地铁站",
+      "start_stop": "明兴路申浜路",
+      "end_stop": "外环路地铁站",
+      "source_file": "一元起步线路区间录入\\processed\\松莘线区间 方向：外环路地铁站.txt",
+      "stops": [
+        {
+          "sequence": 1,
+          "name": "明兴路申浜路",
+          "farthest_sequence": 9,
+          "farthest_stop": "新南路场西路"
+        },
+        {
+          "sequence": 2,
+          "name": "陈春路明兴路",
+          "farthest_sequence": 10,
+          "farthest_stop": "莘松路场西路"
+        },
+        {
+          "sequence": 3,
+          "name": "陈春路明华路",
+          "farthest_sequence": 11,
+          "farthest_stop": "莘松路春九路"
+        },
+        {
+          "sequence": 4,
+          "name": "明华路",
+          "farthest_sequence": 11,
+          "farthest_stop": "莘松路春九路"
+        },
+        {
+          "sequence": 5,
+          "name": "万科白马花园",
+          "farthest_sequence": 12,
+          "farthest_stop": "莘松路场东路"
+        },
+        {
+          "sequence": 6,
+          "name": "明中路",
+          "farthest_sequence": 13,
+          "farthest_stop": "上海康城站"
+        },
+        {
+          "sequence": 7,
+          "name": "聚丰苑",
+          "farthest_sequence": 13,
+          "farthest_stop": "上海康城站"
+        },
+        {
+          "sequence": 8,
+          "name": "新南路",
+          "farthest_sequence": 14,
+          "farthest_stop": "莘松路西环路"
+        },
+        {
+          "sequence": 9,
+          "name": "新南路场西路",
+          "farthest_sequence": 14,
+          "farthest_stop": "莘松路西环路"
+        },
+        {
+          "sequence": 10,
+          "name": "莘松路场西路",
+          "farthest_sequence": 14,
+          "farthest_stop": "莘松路西环路"
+        },
+        {
+          "sequence": 11,
+          "name": "莘松路春九路",
+          "farthest_sequence": 16,
+          "farthest_stop": "莘庄地铁北广场"
+        },
+        {
+          "sequence": 12,
+          "name": "莘松路场东路",
+          "farthest_sequence": 16,
+          "farthest_stop": "莘庄地铁北广场"
+        },
+        {
+          "sequence": 13,
+          "name": "上海康城站",
+          "farthest_sequence": 16,
+          "farthest_stop": "莘庄地铁北广场"
+        },
+        {
+          "sequence": 14,
+          "name": "莘松路西环路",
+          "farthest_sequence": 16,
+          "farthest_stop": "莘庄地铁北广场"
+        },
+        {
+          "sequence": 15,
+          "name": "莘庄",
+          "farthest_sequence": 17,
+          "farthest_stop": "外环路地铁站"
+        },
+        {
+          "sequence": 16,
+          "name": "莘庄地铁北广场",
+          "farthest_sequence": 17,
+          "farthest_stop": "外环路地铁站"
+        },
+        {
+          "sequence": 17,
+          "name": "外环路地铁站",
+          "farthest_sequence": null,
+          "farthest_stop": null
+        }
+      ],
+      "visible_stop_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "visible_runs": [
+        {
+          "from_sequence": 1,
+          "to_sequence": 17
+        }
+      ]
+    },
+    {
+      "route_key": "松莘线区间|900000155490",
+      "source_line_name": "松莘线区间",
+      "amap_line_id": "900000155490",
+      "direction": "外环路地铁站--明兴路申浜路",
+      "start_stop": "外环路地铁站",
+      "end_stop": "明兴路申浜路",
+      "source_file": "一元起步线路区间录入\\processed\\松莘线区间 方向：明兴路申浜路.txt",
+      "stops": [
+        {
+          "sequence": 1,
+          "name": "外环路地铁站",
+          "farthest_sequence": 3,
+          "farthest_stop": "莘庄"
+        },
+        {
+          "sequence": 2,
+          "name": "莘庄地铁北广场",
+          "farthest_sequence": 7,
+          "farthest_stop": "莘松路春九路"
+        },
+        {
+          "sequence": 3,
+          "name": "莘庄",
+          "farthest_sequence": 7,
+          "farthest_stop": "莘松路春九路"
+        },
+        {
+          "sequence": 4,
+          "name": "莘松路西环路",
+          "farthest_sequence": 10,
+          "farthest_stop": "新南路"
+        },
+        {
+          "sequence": 5,
+          "name": "上海康城站",
+          "farthest_sequence": 12,
+          "farthest_stop": "明中路"
+        },
+        {
+          "sequence": 6,
+          "name": "莘松路场东路",
+          "farthest_sequence": 13,
+          "farthest_stop": "万科白马花园"
+        },
+        {
+          "sequence": 7,
+          "name": "莘松路春九路",
+          "farthest_sequence": 15,
+          "farthest_stop": "陈春路明华路"
+        },
+        {
+          "sequence": 8,
+          "name": "莘松路场西路",
+          "farthest_sequence": 15,
+          "farthest_stop": "陈春路明华路"
+        },
+        {
+          "sequence": 9,
+          "name": "新南路场西路",
+          "farthest_sequence": 16,
+          "farthest_stop": "明兴路申浜路"
+        },
+        {
+          "sequence": 10,
+          "name": "新南路",
+          "farthest_sequence": 16,
+          "farthest_stop": "明兴路申浜路"
+        },
+        {
+          "sequence": 11,
+          "name": "聚丰苑",
+          "farthest_sequence": 16,
+          "farthest_stop": "明兴路申浜路"
+        },
+        {
+          "sequence": 12,
+          "name": "明中路",
+          "farthest_sequence": 16,
+          "farthest_stop": "明兴路申浜路"
+        },
+        {
+          "sequence": 13,
+          "name": "万科白马花园",
+          "farthest_sequence": 16,
+          "farthest_stop": "明兴路申浜路"
+        },
+        {
+          "sequence": 14,
+          "name": "明华路",
+          "farthest_sequence": 16,
+          "farthest_stop": "明兴路申浜路"
+        },
+        {
+          "sequence": 15,
+          "name": "陈春路明华路",
+          "farthest_sequence": 16,
+          "farthest_stop": "明兴路申浜路"
+        },
+        {
+          "sequence": 16,
+          "name": "明兴路申浜路",
+          "farthest_sequence": null,
+          "farthest_stop": null
+        }
+      ],
+      "visible_stop_sequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "visible_runs": [
+        {
+          "from_sequence": 1,
+          "to_sequence": 16
         }
       ]
     },

@@ -7,7 +7,8 @@
   <meta name="description" content="浏览与检索上海已采集的 0/1 元公交线路和站点">
   <link rel="preconnect" href="https://webrd01.is.autonavi.com">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./styles.css?v=20260926-github-pages-v1">
+  <link rel="stylesheet" href="./styles.css?v=fa76caeb10">
+  <link rel="stylesheet" href="./map-plus.css?v=73b62a0416">
 </head>
 <body>
   <main class="app-shell">
@@ -29,13 +30,57 @@
         <div class="mode-tabs" role="tablist" aria-label="搜索类型">
           <button class="mode-tab active" data-mode="line" role="tab" aria-selected="true">线路</button>
           <button class="mode-tab" data-mode="stop" role="tab" aria-selected="false">站点</button>
+          <button class="mode-tab" data-mode="trip" role="tab" aria-selected="false">出行</button>
         </div>
-        <label class="search-box">
+        <label class="search-box" data-regular-search>
           <span aria-hidden="true">⌕</span>
           <input id="search-input" type="search" autocomplete="off" placeholder="输入线路名称，如 1845路" aria-label="搜索线路">
           <kbd>ESC</kbd>
         </label>
         <div id="search-results" class="search-results" aria-live="polite"></div>
+        <form id="trip-form" class="trip-form" aria-label="起终点出行方案查询" hidden>
+          <div class="trip-field">
+            <label for="trip-origin">起点</label>
+            <div class="trip-input-wrap">
+              <input id="trip-origin" type="search" autocomplete="off" placeholder="输入站名，或在站点详情设为起点" aria-label="起点站" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="trip-origin-suggestions">
+              <div id="trip-origin-suggestions" class="trip-suggestions" role="listbox" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="trip-field">
+            <label for="trip-destination">终点</label>
+            <div class="trip-input-wrap">
+              <input id="trip-destination" type="search" autocomplete="off" placeholder="输入站名，或在站点详情设为终点" aria-label="终点站" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="trip-destination-suggestions">
+              <div id="trip-destination-suggestions" class="trip-suggestions" role="listbox" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="trip-options">
+            <label class="trip-option">
+              <span>换乘步行</span>
+              <select id="trip-walk" aria-label="换乘步行上限">
+                <option value="200">200 米</option>
+                <option value="300">300 米</option>
+                <option value="500" selected>500 米</option>
+                <option value="800">800 米</option>
+                <option value="1000">1000 米</option>
+              </select>
+            </label>
+            <label class="trip-option">
+              <span>最多换乘</span>
+              <select id="trip-transfers" aria-label="最多换乘次数">
+                <option value="0">不换乘</option>
+                <option value="1">1 次</option>
+                <option value="3">3 次</option>
+                <option value="unlimited" selected>不限</option>
+              </select>
+            </label>
+          </div>
+          <div class="trip-rank-tabs" role="group" aria-label="方案排序">
+            <button type="button" class="trip-rank active" data-rank="smart" aria-pressed="true">综合</button>
+            <button type="button" class="trip-rank" data-rank="distance" aria-pressed="false">里程最短</button>
+            <button type="button" class="trip-rank" data-rank="stops" aria-pressed="false">站数最少</button>
+          </div>
+          <button class="trip-submit" type="submit">查询出行方案</button>
+        </form>
       </section>
 
       <section id="detail-panel" class="detail-panel">
@@ -66,6 +111,15 @@
     </section>
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="./app.js?v=20260926-github-pages-v1"></script>
+  <!-- 地图与检索增强：纯函数库 + 首屏数据垫片（必须在 app.js 之前），见 map-plus.js -->
+  <script src="./transit-search.js?v=f810eca191"></script>
+  <script src="./view-state.js?v=3e1fb669fa"></script>
+  <script src="./yuan-reach.js?v=fd036fea86"></script>
+  <script src="./route-geometry.js?v=a9ab7dfcdc"></script>
+  <script src="./map-data-codec.js?v=9e85c94964"></script>
+  <script src="./map-data-bootstrap.js?v=8521430e31"></script>
+  <script src="./transit-planner.js?v=09f5f376d1"></script>
+  <script src="./app.js?v=8c0e2273e9"></script>
+  <script src="./map-plus.js?v=97c2623ecf"></script>
 </body>
 </html>

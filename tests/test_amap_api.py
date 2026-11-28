@@ -7,6 +7,7 @@ from utils.amap_api import (choose_candidates, fare_type, is_eligible_price, lin
 def route(name, citycode="021", price="1", location="121.47,31.23", basic_price=""):
     return {"id": name, "name": name + "(甲--乙)", "citycode": citycode,
             "start_stop": "甲", "end_stop": "乙", "basic_price": basic_price, "total_price": price,
+            "polylines": "121.5,31.2;121.6,31.3",
             "busstops": [{"id": "s1", "name": "甲", "location": location}]}
 
 
@@ -44,6 +45,25 @@ class AmapApiTests(unittest.TestCase):
         self.assertFalse(validate_route(route("01路")))
         self.assertFalse(validate_route(route("01路", location="116.4,39.9")))
         self.assertTrue(validate_route(route("01路", location="181,31")))
+
+    def test_validate_route_requires_polyline_and_price_sanity(self):
+        bare = route("01路")
+        bare.pop("polylines")
+        self.assertIn("缺少线路走向", "".join(validate_route(bare)))
+        clean = route("01路")
+        clean["polylines"] = "121.5,31.2;121.6,31.3"
+        clean["basic_price"] = "1"
+        clean["total_price"] = "2"
+        self.assertEqual(validate_route(clean), [])
+        inverted = route("01路")
+        inverted["polylines"] = "121.5,31.2;121.6,31.3"
+        inverted["basic_price"] = "3"
+        inverted["total_price"] = "2"
+        self.assertTrue(any("起步价" in error and "总票价" in error for error in validate_route(inverted)))
+        bad_price = route("01路")
+        bad_price["polylines"] = "121.5,31.2;121.6,31.3"
+        bad_price["total_price"] = "abc"
+        self.assertTrue(any("不是数字" in error for error in validate_route(bad_price)))
 
     def test_empty_result_is_not_found(self):
         status, selected, _ = choose_candidates("不存在路", [])

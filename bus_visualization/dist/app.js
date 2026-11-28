@@ -24,6 +24,12 @@ const focusLayer = L.layerGroup().addTo(map);
 const state = {
   routes: [], lines: new Map(), stops: new Map(), physicalStops: [],
   physicalStopByIndexedKey: new Map(), fareIntervals: new Map(),
+  routesByKey: new Map(), plannerIndex: null, tripStops: [],
+  trip: {
+    origin: null, destination: null, results: [], activeIndex: -1,
+    // 出行方案查询参数：换乘步行上限（米）、最多换乘次数（Infinity 为不限）、排序口径。
+    walkMeters: 500, maxTransfers: Infinity, rankBy: 'smart'
+  },
   networkPoints: [], mode: 'line', selected: null, nearbyRadiusKm: 1
 };
 const palette = ['#008b83','#2677a8','#b66b15','#7456a6','#bc4969','#4d7f42'];
@@ -260,9 +266,20 @@ function priceLabel(route) {
   return `${route.total_price} 元`;
 }
 
+// 数据截至日期：索引元数据记录了生成时间，展示在地图角落回答“数据多新”。
+// 走向垫片未启用（回退到全量 JSON）时没有 generatedAt，返回空串维持原样。
+function dataAsOfLabel(generatedAt) {
+  const date = typeof generatedAt === 'string' ? generatedAt.slice(0, 10) : '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+  const [year, month, day] = date.split('-');
+  return `数据截至 ${year}年${Number(month)}月${Number(day)}日`;
+}
+
 function indexData(routes) {
   state.routes = routes;
+  state.routesByKey.clear();
   routes.forEach(route => {
+    state.routesByKey.set(routeKey(route), route);
     if (!state.lines.has(route.source_line_name)) state.lines.set(route.source_line_name, []);
     state.lines.get(route.source_line_name).push(route);
     route.stops.forEach((stop, stopIndex) => {
@@ -276,6 +293,8 @@ function indexData(routes) {
     });
   });
   buildPhysicalStopIndex();
+  state.tripStops = state.physicalStops.slice()
+    .sort((left, right) => stopDisplayName(left).localeCompare(stopDisplayName(right), 'zh-CN'));
 }
 
 function drawNetwork() {
@@ -292,7 +311,7 @@ function drawNetwork() {
         ? routePoints(route) : pointsForStopRange(route, fromIndex, toIndex);
       if (points.length > 1) {
         state.networkPoints.push(...points);
-        L.polyline(points, { renderer: lineRenderer, pane:'networkLines', color: colorForRoute(route), weight: route.fare_type === 'starts_at_one' ? 2.8 : 2, opacity: route.fare_type === 'starts_at_one' ? .55 : .28, interactive: false }).addTo(lineLayer);
+        L.polyline(points, { renderer: lineRenderer, pane:'networkLines', color: colorForRoute(route), weight: route.fare_type === 'starts_at_one' ? 2.8 : 2, opacity: route.fare_type === 'starts_at_one' ? .55 : .4, interactive: false }).addTo(lineLayer);
       }
     });
   });
@@ -309,7 +328,7 @@ function showAll(restoreView = null) {
   state.selected = null;
   focusLayer.clearLayers();
   map.getPane('networkStops').style.pointerEvents = 'auto';
-  lineLayer.setStyle?.({ opacity: .28 });
+  lineLayer.setStyle?.({ opacity: .4 });
   if (isMapView(restoreView)) {
     map.setView(restoreView.center, restoreView.zoom, { animate: false });
   } else {
@@ -510,31 +529,332 @@ function selectStop(stop, options = {}) {
   }
   const stopName = stopDisplayName(stop);
   const allEntries = routeEntriesAtStop(stop).map(entry => ({ ...entry, interval:reachableInterval(entry.route, entry.routeStop) }));
-  const entries = stop.isPhysicalGroup ? allEntries : allEntries.filter(entry => entry.interval);
+  // 出行查询不限制换乘次数但每段限 1 元以内，因此列出全部经过线路，1 元区间只作为可选的高亮信息。
+  const entries = allEntries;
   const availableCount = entries.filter(entry => entry.interval).length;
   const backLabel = backContext ? '← 返回附近站点' : '← 返回全图';
   const backAria = backContext ? '返回附近站点列表' : '退出当前站点';
   document.getElementById('detail-panel').innerHTML = `
     <button class="back-button" data-exit-focus aria-label="${backAria}">${backLabel}</button>
     <div class="detail-head"><div><h2>${escapeHtml(stopName)}</h2><p>${entries.length} 个线路方向经过此位置${stop.isPhysicalGroup && availableCount !== entries.length ? ` · ${availableCount} 个可从本站查看1元区间` : ''}</p></div></div>
-    <div class="stop-actions"><button type="button" class="nearby-button" data-show-nearby><span>附近站点、线路</span><small>当前 ${formatRadiusKm(state.nearbyRadiusKm)} 公里，可调整</small></button></div>
-    <div class="route-chip-list">${entries.length ? entries.map((entry, index) => `<button class="route-chip stop-route-chip" data-stop-route="${index}" ${entry.interval ? '' : 'disabled'}>
+    <div class="stop-actions">
+      <div class="trip-endpoint-actions">
+        <button type="button" class="endpoint-button" data-trip-endpoint="origin">设为出行起点</button>
+        <button type="button" class="endpoint-button" data-trip-endpoint="destination">设为出行终点</button>
+      </div>
+      <button type="button" class="nearby-button" data-show-nearby><span>附近站点、线路</span><small>当前 ${formatRadiusKm(state.nearbyRadiusKm)} 公里，可调整</small></button>
+    </div>
+    <div class="route-chip-list">${entries.length ? entries.map((entry, index) => `<button class="route-chip stop-route-chip" data-stop-route="${index}">
       <span>${escapeHtml(entry.route.source_line_name)} · ${escapeHtml(entry.route.direction)}</span>
       ${stop.isPhysicalGroup ? `<small>原始站名：${escapeHtml(entry.routeStop.name)}${entry.interval ? '' : ' · 本站无已标注1元区间'}</small>` : ''}
-    </button>`).join('') : '<p class="no-route-note">从本站出发没有已标注的1元可达区间。</p>'}</div>`;
+    </button>`).join('') : '<p class="no-route-note">本站暂无已收录的线路方向。</p>'}</div>`;
   restorePanelScroll(options.scrollTop);
   bindExitButton(backContext ? () => returnToNearby(backContext) : () => showAll(returnView));
   document.querySelector('[data-show-nearby]').onclick = () => {
     map.stop();
     selectNearbyStops(stop, { stationView:captureMapView(), returnView });
   };
+  document.querySelectorAll('[data-trip-endpoint]').forEach(button => {
+    button.onclick = () => useStopAsTripEndpoint(button.dataset.tripEndpoint, stop);
+  });
   document.querySelectorAll('[data-stop-route]').forEach(btn => btn.onclick = () => {
     map.stop();
     const entry = entries[Number(btn.dataset.stopRoute)];
-    if (!entry?.interval) return;
     selectRoute(entry.route, entry.routeStop,
       { returnStop:stop, stationView:captureMapView(), stationScrollTop:document.getElementById('detail-panel').scrollTop, returnView, backContext });
   });
+}
+
+function tripStopLabel(stop) { return stopDisplayName(stop); }
+
+function tripMatches(value) {
+  const query = value.trim().toLowerCase();
+  if (!query) return [];
+  return state.tripStops
+    .filter(stop => tripStopLabel(stop).toLowerCase().includes(query))
+    .slice(0, 20);
+}
+
+function renderTripSuggestions(which, value) {
+  const box = document.getElementById(`trip-${which}-suggestions`);
+  if (!box) return;
+  const stops = tripMatches(value);
+  box.innerHTML = stops.length
+    ? stops.map((stop, index) => `<button type="button" class="trip-suggestion" role="option" data-trip-stop="${index}">
+        <strong>${escapeHtml(tripStopLabel(stop))}</strong><small>${stop.routes.size} 个方向</small>
+      </button>`).join('')
+    : (value.trim() ? '<div class="trip-suggestion"><small>没有找到匹配站点</small></div>' : '');
+  box.classList.toggle('visible', Boolean(value.trim()));
+  document.getElementById(`trip-${which}`)?.setAttribute('aria-expanded', String(Boolean(value.trim())));
+  box.querySelectorAll('[data-trip-stop]').forEach(button => {
+    button.onclick = () => chooseTripStop(which, stops[Number(button.dataset.tripStop)]);
+  });
+}
+
+function chooseTripStop(which, stop) {
+  if (!stop) return;
+  state.trip[which] = stop;
+  const input = document.getElementById(`trip-${which}`);
+  input.value = tripStopLabel(stop);
+  input.dataset.groupId = stop.groupId;
+  document.getElementById(`trip-${which}-suggestions`).classList.remove('visible');
+}
+
+// 每段乘车都限制在 1 元（或免费）以内，总价再按换乘优惠每次减 1 元。
+function formatLegFare(fare) {
+  return fare === 0 ? '免费' : `${fare} 元`;
+}
+
+function formatTripTotalFare(totalFare) {
+  return totalFare === 0 ? '全程 0 元' : `全程 ${totalFare} 元`;
+}
+
+function tripItineraryLabel(itinerary) {
+  return itinerary.legs.length > 1 ? `换乘 ${itinerary.legs.length - 1} 次` : '直达';
+}
+
+function tripQuerySummary() {
+  const transfers = !Number.isFinite(state.trip.maxTransfers) ? '换乘不限'
+    : state.trip.maxTransfers === 0 ? '不换乘' : `最多换乘 ${state.trip.maxTransfers} 次`;
+  return `每段 1 元以内 · ${transfers} · 换乘步行 ≤ ${state.trip.walkMeters} 米 · 已隐藏同走廊换乘等冗余方案`;
+}
+
+// 方案步骤：乘车与步行按顺序交错，同站换乘按 0 米步行统一处理。
+function itinerarySteps(itinerary) {
+  const transfers = itinerary.walks.filter(walk => walk.kind === 'transfer');
+  const originWalk = itinerary.walks.find(walk => walk.kind === 'origin');
+  const endWalk = itinerary.walks.find(walk => walk.kind === 'destination');
+  const steps = [];
+  if (originWalk) steps.push({ type: 'walk', walk: originWalk });
+  itinerary.legs.forEach((leg, index) => {
+    // 换乘步行记录发生在“下车之后、上下一段车之前”，因此要排在对应乘车段前面。
+    const transfer = index > 0 ? transfers[index - 1] : null;
+    if (transfer) steps.push({ type: 'walk', walk: transfer });
+    steps.push({ type: 'ride', leg });
+  });
+  if (endWalk) steps.push({ type: 'walk', walk: endWalk });
+  return steps;
+}
+
+function walkStepLabel(walk) {
+  const escape = name => escapeHtml(name || '');
+  if (walk.kind === 'transfer' && walk.sameStation) {
+    return `同站换乘：${escape(walk.fromName)} → ${escape(walk.toName)}`;
+  }
+  const endpointName = name => name || (walk.kind === 'origin'
+    ? tripStopLabel(state.trip.origin) : tripStopLabel(state.trip.destination));
+  const prefix = walk.kind === 'transfer' ? '换乘步行' : '步行';
+  const crossStreet = walk.kind === 'transfer' && walk.opposite ? '（对向站台，需过街）' : '';
+  return `${prefix} ${Math.round(walk.meters)} 米${crossStreet}：${escape(endpointName(walk.fromName))} → ${escape(endpointName(walk.toName))}`;
+}
+
+function itineraryBadgeMarkup(itinerary) {
+  const badges = [];
+  if (itinerary.shortest) badges.push('<span class="itinerary-badge distance">里程较短</span>');
+  if (itinerary.fewestStops) badges.push('<span class="itinerary-badge stops">站数较少</span>');
+  return badges.length ? `<span class="itinerary-badges">${badges.join('')}</span>` : '';
+}
+
+// 同一条走廊上还有别的车时，在方案上标出来，别让用户以为只有一班。
+function itineraryCorridorNote(itinerary) {
+  const names = [];
+  itinerary.legs.forEach(leg => {
+    (leg.alternatives || []).forEach(alternative => {
+      if (alternative.routeKey === leg.routeKey) return;
+      if (names.includes(alternative.lineName)) return;
+      names.push(alternative.lineName);
+    });
+  });
+  if (!names.length) return '';
+  return `<span class="itinerary-corridor-note">同路可选：${escapeHtml(names.join('、'))}</span>`;
+}
+
+function itineraryStepMarkup(itinerary, tag) {
+  return itinerarySteps(itinerary).map(step => step.type === 'ride'
+    ? `<${tag} class="itinerary-leg"><strong>${escapeHtml(step.leg.lineName)} · ${escapeHtml(step.leg.direction)}</strong>
+        <span>${escapeHtml(step.leg.fromStopName)} → ${escapeHtml(step.leg.toStopName)}</span>
+        <small>${formatLegFare(step.leg.fare)} · ${step.leg.stopCount} 站 · ${formatDistance(step.leg.rideMeters)}</small></${tag}>`
+    : `<${tag} class="itinerary-walk">${walkStepLabel(step.walk)}</${tag}>`).join('');
+}
+
+// 方案详情上方的线路下拉：同一段路还有别的车可以坐，切换后重算并重绘地图。
+function itineraryVariantSelector(itinerary, itineraryIndex) {
+  const rows = [];
+  itinerary.legs.forEach((leg, legIndex) => {
+    const alternatives = leg.alternatives || [];
+    if (alternatives.length < 2) return;
+    const options = alternatives.map((alternative, optionIndex) => {
+      const selected = alternative.routeKey === leg.routeKey && alternative.fromSequence === leg.fromSequence;
+      return `<option value="${legIndex}:${optionIndex}"${selected ? ' selected' : ''}>${escapeHtml(alternative.lineName)} · ${escapeHtml(alternative.direction)} · ${alternative.stopCount} 站${alternative.fare === 0 ? '（免费）' : ''}</option>`;
+    }).join('');
+    rows.push(`<label class="itinerary-variant-row"><span>第 ${legIndex + 1} 段可选线路</span>
+      <select data-variant-target="${itineraryIndex}" data-leg="${legIndex}">${options}</select></label>`);
+  });
+  if (!rows.length) return '';
+  return `<div class="itinerary-variants">${rows.join('')}
+    <small class="itinerary-variant-hint">同一条路上有多班车，走向相同、上下车站一致，可在此切换。</small></div>`;
+}
+
+function renderTripMessage(text, subtitle = '选择起点和终点后查询') {
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="detail-head"><div><h2>出行方案</h2><p>${escapeHtml(subtitle)}</p></div></div>
+    <p class="no-route-note">${escapeHtml(text)}</p>`;
+}
+
+function renderTripResults() {
+  const { origin, destination, results } = state.trip;
+  if (!origin || !destination) {
+    renderTripMessage('请先选定起点和终点：可以在这里输入站名，也可以在地图上点开后用“设为起点 / 设为终点”。');
+    return;
+  }
+  const head = `
+    <div class="detail-head">
+      <div><h2>出行方案</h2><p>${escapeHtml(tripStopLabel(origin))} → ${escapeHtml(tripStopLabel(destination))}</p>
+        <p class="trip-condition">${escapeHtml(tripQuerySummary())}</p></div>
+    </div>`;
+  if (!results.length) {
+    document.getElementById('detail-panel').innerHTML = `${head}
+      <p class="no-route-note">没有查到 1 元联程方案。查询只使用固定 1 元或 0 元线路，以及已标注 1 元区间的分段计价线路，
+        未标注区间的线路暂不参与；可以放宽“换乘步行”上限或增加“最多换乘”次数再试。</p>`;
+    return;
+  }
+  const cards = results.map((itinerary, index) => `
+    <button type="button" class="itinerary-card" data-itinerary="${index}">
+      <span class="itinerary-head"><strong>${tripItineraryLabel(itinerary)}</strong>${itineraryBadgeMarkup(itinerary)}
+        <span class="itinerary-fare ${itinerary.totalFare === 0 ? 'free' : ''}">${formatTripTotalFare(itinerary.totalFare)}</span></span>
+      <span class="itinerary-summary">全程 ${formatDistance(itinerary.travelMeters)} · ${itinerary.stopCount} 站` +
+      `${itinerary.walkMeters > 0 ? ` · 步行 ${formatDistance(itinerary.walkMeters)}` : ''}</span>
+      ${itineraryCorridorNote(itinerary)}
+      ${itineraryStepMarkup(itinerary, 'span')}
+    </button>`).join('');
+  document.getElementById('detail-panel').innerHTML = `${head}<div class="itinerary-list">${cards}</div>`;
+  document.querySelectorAll('[data-itinerary]').forEach(button => {
+    button.onclick = () => selectItinerary(Number(button.dataset.itinerary));
+  });
+}
+
+let tripQueryToken = 0;
+
+function runTripQuery() {
+  const { origin, destination } = state.trip;
+  if (!origin || !destination) {
+    renderTripMessage('请先选定起点和终点。');
+    return;
+  }
+  if (origin.groupId === destination.groupId) {
+    renderTripMessage('起点和终点是同一个大站，无需乘车。');
+    return;
+  }
+  if (!state.plannerIndex || !window.TransitPlanner) {
+    renderTripMessage('出行查询数据尚未就绪，请稍后重试。');
+    return;
+  }
+  tripQueryToken += 1;
+  const token = tripQueryToken;
+  focusLayer.clearLayers();
+  state.trip.results = [];
+  state.trip.activeIndex = -1;
+  state.selected = { type: 'trip' };
+  renderTripMessage('正在查询出行方案…', '按当前筛选条件搜索');
+  setTimeout(() => {
+    if (token !== tripQueryToken || state.trip.origin !== origin || state.trip.destination !== destination) return;
+    try {
+      state.trip.results = TransitPlanner.findItineraries(state.plannerIndex, origin.groupId, destination.groupId, {
+        walkMeters: state.trip.walkMeters,
+        maxTransfers: state.trip.maxTransfers,
+        rankBy: state.trip.rankBy,
+        limit: 10
+      });
+    } catch (error) {
+      // 规划器抛错不能让面板永久卡在“正在查询…”。
+      console.error('出行方案查询失败', error);
+      renderTripMessage(`出行方案查询失败：${error && error.message ? error.message : error}`, '可调整起终点或换乘设置后重试');
+      return;
+    }
+    state.trip.activeIndex = -1;
+    state.selected = { type: 'trip' };
+    renderTripResults();
+  }, 0);
+}
+
+function selectItinerary(index) {
+  const itinerary = state.trip.results[index];
+  if (!itinerary) return;
+  state.trip.activeIndex = index;
+  state.selected = { type: 'itinerary', value: index };
+  renderItineraryDetail(itinerary, index);
+}
+
+// 画出行方案：乘车段用彩色粗线，步行段用虚线。
+function drawItineraryFocus(itinerary) {
+  focusLayer.clearLayers();
+  const boundsPoints = [];
+  // 步行段用虚线连接两个不同站点，换乘不再要求必须是同一个站。
+  itinerary.walks.forEach(walk => {
+    if (!walk.fromCoordinate || !walk.toCoordinate) return;
+    L.polyline([walk.fromCoordinate, walk.toCoordinate], {
+      renderer: focusRenderer, pane: 'routeFocus', color: '#8a5a00', weight: 3, dashArray: '5 7', opacity: .9, interactive: false
+    }).addTo(focusLayer);
+    boundsPoints.push(walk.fromCoordinate, walk.toCoordinate);
+  });
+  itinerary.legs.forEach(leg => {
+    const route = state.routesByKey.get(leg.routeKey);
+    if (!route) return;
+    const fromIndex = leg.fromSequence - 1;
+    const toIndex = leg.toSequence - 1;
+    const segment = pointsForStopRange(route, fromIndex, toIndex);
+    if (segment.length > 1) {
+      boundsPoints.push(...segment);
+      L.polyline(segment, { renderer:focusRenderer, pane:'routeFocus', color: colorForRoute(route),
+        weight: 7, opacity: .95, interactive: false }).addTo(focusLayer);
+    }
+    const fromStop = route.stops[fromIndex];
+    const toStop = route.stops[toIndex];
+    L.circleMarker(displayLatLng(fromStop), { renderer:focusRenderer, pane:'routeFocus', radius: 6,
+      color:'#fff', weight:2, fillColor:'#008b83', fillOpacity:1, interactive:false })
+      .bindTooltip(`上车站：${fromStop.name}`, { className:'stop-tip' }).addTo(focusLayer);
+    L.circleMarker(displayLatLng(toStop), { renderer:focusRenderer, pane:'routeFocus', radius: 6,
+      color:'#fff', weight:2, fillColor:'#008b83', fillOpacity:1, interactive:false })
+      .bindTooltip(`下车站：${toStop.name}`, { className:'stop-tip' }).addTo(focusLayer);
+  });
+  itinerary.walks.filter(walk => walk.kind === 'transfer' && walk.toCoordinate).forEach(walk => {
+    L.circleMarker(walk.toCoordinate, { renderer:focusRenderer, pane:'routeFocus', radius: 9,
+      color:'#fff', weight:3, fillColor:'#c33f73', fillOpacity:1, interactive:false })
+      .bindTooltip(`换乘：${walk.fromName} → ${walk.toName}（${Math.round(walk.meters)} 米${walk.opposite ? '，需过街' : ''}）`, { className:'stop-tip' }).addTo(focusLayer);
+  });
+  if (boundsPoints.length > 1) map.fitBounds(L.latLngBounds(boundsPoints), { padding: [45, 45] });
+}
+
+// 方案详情面板：上方是线路下拉，下面是步骤。
+function renderItineraryDetail(itinerary, index) {
+  drawItineraryFocus(itinerary);
+  document.getElementById('detail-panel').innerHTML = `
+    <button class="back-button" data-exit-focus aria-label="返回出行方案列表">← 返回方案列表</button>
+    <div class="detail-head"><div><h2>${escapeHtml(tripStopLabel(state.trip.origin))} → ${escapeHtml(tripStopLabel(state.trip.destination))}</h2>
+      <p>${tripItineraryLabel(itinerary)} · 全程 ${formatDistance(itinerary.travelMeters)} · ${itinerary.stopCount} 站</p></div>
+      <span class="price-tag">${formatTripTotalFare(itinerary.totalFare)}</span></div>
+    ${itineraryVariantSelector(itinerary, index)}
+    <p class="fare-note">每段都在 1 元区间内，按每次换乘减 1 元计算，全程实付 ${itinerary.totalFare} 元。</p>
+    <div class="itinerary-list">${itineraryStepMarkup(itinerary, 'div')}</div>`;
+  document.querySelectorAll('[data-variant-target]').forEach(select => {
+    select.onchange = event => {
+      const targetIndex = Number(event.target.dataset.variantTarget);
+      const legIndex = Number(event.target.dataset.leg);
+      const optionIndex = Number(event.target.value.split(':')[1]);
+      swapItineraryLeg(targetIndex, legIndex, optionIndex);
+    };
+  });
+  bindExitButton(renderTripResults);
+}
+
+// 切换某一段的线路：重算整条方案并重绘地图。
+function swapItineraryLeg(index, legIndex, optionIndex) {
+  const current = state.trip.results[index];
+  if (!current || !window.TransitPlanner?.swapLegAlternative) return;
+  const updated = TransitPlanner.swapLegAlternative(state.plannerIndex, current, legIndex, optionIndex);
+  if (!updated || updated === current) return;
+  state.trip.results[index] = updated;
+  renderItineraryDetail(updated, index);
 }
 
 function search(value) {
@@ -555,7 +875,7 @@ function search(value) {
 }
 
 function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+  return String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 }
 
 function registerWebMcpTools() {
@@ -587,20 +907,110 @@ function registerWebMcpTools() {
   });
 }
 
-document.querySelectorAll('.mode-tab').forEach(tab => tab.onclick = () => {
-  state.mode = tab.dataset.mode;
-  document.querySelectorAll('.mode-tab').forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', t === tab); });
+function setSearchMode(mode, options = {}) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    const active = tab.dataset.mode === mode;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+  const tripMode = mode === 'trip';
+  document.querySelector('[data-regular-search]').hidden = tripMode;
+  document.getElementById('trip-form').hidden = !tripMode;
+  document.getElementById('search-results').classList.remove('visible');
   const input = document.getElementById('search-input');
-  input.placeholder = state.mode === 'line' ? '输入线路名称，如 1845路' : '输入站点名称';
-  input.setAttribute('aria-label', state.mode === 'line' ? '搜索线路' : '搜索站点');
-  search(input.value);
-});
+  if (tripMode) {
+    if (!options.keepFocus) document.getElementById('trip-origin').focus();
+    renderTripResults();
+  } else {
+    input.placeholder = mode === 'line' ? '输入线路名称，如 1845路' : '输入站点名称';
+    input.setAttribute('aria-label', mode === 'line' ? '搜索线路' : '搜索站点');
+    search(input.value);
+  }
+}
+
+// 站点详情里的“设为出行起点/终点”：切到出行页并填好该站，两端齐全就直接查询。
+function useStopAsTripEndpoint(which, stop) {
+  const endpoint = physicalStopFor(stop) || stop;
+  setSearchMode('trip', { keepFocus: true });
+  chooseTripStop(which, endpoint);
+  if (state.trip.origin && state.trip.destination) {
+    runTripQuery();
+  } else {
+    renderTripResults();
+  }
+}
+
+document.querySelectorAll('.mode-tab').forEach(tab => { tab.onclick = () => setSearchMode(tab.dataset.mode); });
 document.getElementById('search-input').addEventListener('input', e => search(e.target.value));
 document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Escape') { e.target.value=''; search(''); } });
+document.querySelectorAll('#trip-origin, #trip-destination').forEach(input => {
+  const which = input.id === 'trip-origin' ? 'origin' : 'destination';
+  input.addEventListener('input', () => {
+    state.trip[which] = null;
+    delete input.dataset.groupId;
+    renderTripSuggestions(which, input.value);
+  });
+  input.addEventListener('focus', () => {
+    if (input.value.trim()) renderTripSuggestions(which, input.value);
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      // 只清空当前输入框；不能让事件冒泡到 document 的全局 ESC，
+      // 否则用户清空输入的意图会被“退出当前选中对象”的导航劫持。
+      event.stopPropagation();
+      input.value = '';
+      state.trip[which] = null;
+      renderTripSuggestions(which, '');
+      return;
+    }
+    if (event.key === 'Enter') {
+      const box = document.getElementById(`trip-${which}-suggestions`);
+      const option = box?.querySelector('[data-trip-stop]');
+      if (box?.classList.contains('visible') && option) {
+        event.preventDefault();
+        option.click();
+      }
+    }
+  });
+});
+document.getElementById('trip-form').addEventListener('submit', event => {
+  event.preventDefault();
+  runTripQuery();
+});
+document.getElementById('trip-walk').addEventListener('change', event => {
+  state.trip.walkMeters = Number(event.target.value) || 500;
+  if (state.trip.origin && state.trip.destination) runTripQuery();
+});
+document.getElementById('trip-transfers').addEventListener('change', event => {
+  const raw = event.target.value;
+  state.trip.maxTransfers = raw === 'unlimited' ? Infinity : Math.max(0, Number(raw) || 0);
+  if (state.trip.origin && state.trip.destination) runTripQuery();
+});
+document.querySelectorAll('.trip-rank').forEach(button => {
+  button.onclick = () => {
+    state.trip.rankBy = button.dataset.rank;
+    document.querySelectorAll('.trip-rank').forEach(other => {
+      const active = other === button;
+      other.classList.toggle('active', active);
+      other.setAttribute('aria-pressed', String(active));
+    });
+    if (state.trip.origin && state.trip.destination) runTripQuery();
+  };
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.trip-field')) {
+    document.querySelectorAll('.trip-suggestions').forEach(box => box.classList.remove('visible'));
+  }
+});
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && state.selected && e.target.id !== 'search-input') {
     const originStop = state.selected.type === 'route' ? state.selected.originStop : null;
-    if (originStop) {
+    if (state.selected.type === 'itinerary') {
+      renderTripResults();
+    } else if (state.selected.type === 'trip') {
+      showAll();
+    } else if (originStop) {
       const navigation = state.selected.navigation;
       selectStop(navigation?.returnStop || originStop, { displayView:navigation?.stationView, returnView:navigation?.returnView, backContext:navigation?.backContext, scrollTop:navigation?.stationScrollTop });
     } else if (state.selected.type === 'nearby') {
@@ -616,11 +1026,16 @@ document.getElementById('show-all').onclick = showAll;
 document.getElementById('toggle-stops').onclick = e => { const active=!map.hasLayer(stopLayer); active ? stopLayer.addTo(map) : map.removeLayer(stopLayer); e.currentTarget.classList.toggle('active',active); e.currentTarget.setAttribute('aria-pressed',active); };
 document.getElementById('toggle-lines').onclick = e => { const active=!map.hasLayer(lineLayer); active ? lineLayer.addTo(map) : map.removeLayer(lineLayer); e.currentTarget.classList.toggle('active',active); e.currentTarget.setAttribute('aria-pressed',active); };
 
-const dataVersion = new URLSearchParams(window.location.search).get('data') || Date.now().toString();
+// 数据版本：?data=<v> 可手工指定用于强制刷新；默认不带版本参数，交给 HTTP
+// 协商缓存（cache: 'no-cache'）接管——数据未变时浏览器用 304 复用本地副本，
+// 数据更新后 ETag 变化自动拉新。此前默认 Date.now() + no-store，每次访问都
+// 全量重下约 7.8MB（index + 区间 + 概览走向 + 全量走向），HTTP 缓存完全失效。
+const dataVersion = new URLSearchParams(window.location.search).get('data') || '';
+const dataQuery = dataVersion ? `?v=${encodeURIComponent(dataVersion)}` : '';
 Promise.all([
-  fetch(`./data/eligible_routes.json?v=${encodeURIComponent(dataVersion)}`, { cache: 'no-store' })
+  fetch(`./data/eligible_routes.json${dataQuery}`, { cache: 'no-cache' })
     .then(response => { if (!response.ok) throw new Error(`线路数据 HTTP ${response.status}`); return response.json(); }),
-  fetch(`./data/fare_intervals.json?v=${encodeURIComponent(dataVersion)}`, { cache: 'no-store' })
+  fetch(`./data/fare_intervals.json${dataQuery}`, { cache: 'no-cache' })
     .then(response => { if (!response.ok) throw new Error(`区间数据 HTTP ${response.status}`); return response.json(); })
 ])
   .then(([routes, intervalPayload]) => {
@@ -629,13 +1044,31 @@ Promise.all([
       state.fareIntervals.set(entry.route_key, entry);
     });
     indexData(routes); drawNetwork();
+    state.plannerIndex = window.TransitPlanner?.buildIndex(
+      routes, state.fareIntervals,
+      stop => state.physicalStopByIndexedKey.get(stopKey(stop))?.groupId || null
+    ) || null;
+    // 换乘步行上限的默认值以查询模块常量为准，避免两处数字各改各的。
+    const defaultWalkMeters = window.TransitPlanner?.DEFAULT_TRANSFER_WALK_METERS;
+    const walkSelect = document.getElementById('trip-walk');
+    if (defaultWalkMeters && [...walkSelect.options].some(option => Number(option.value) === defaultWalkMeters)) {
+      walkSelect.value = String(defaultWalkMeters);
+      state.trip.walkMeters = defaultWalkMeters;
+    }
     document.getElementById('route-count').textContent = routes.length.toLocaleString('zh-CN');
     document.getElementById('line-count').textContent = state.lines.size.toLocaleString('zh-CN');
     document.getElementById('stop-count').textContent = state.physicalStops.length.toLocaleString('zh-CN');
+    const asOf = dataAsOfLabel(window.__mapIndexMeta && window.__mapIndexMeta.generatedAt);
+    const mapNote = document.querySelector('.map-note');
+    if (mapNote && asOf) mapNote.textContent = `地图底图 © 高德地图 · ${asOf}`;
     document.getElementById('loading').classList.add('hidden');
     showAll();
     registerWebMcpTools();
   })
   .catch(error => {
-    document.getElementById('loading').innerHTML = `<div><strong>数据载入失败</strong><small>${escapeHtml(error.message)}</small></div>`;
+    // 加载失败给出可点击的重试入口，不再只是换一行文案卡死。
+    const loading = document.getElementById('loading');
+    loading.classList.remove('hidden');
+    loading.innerHTML = `<div><strong>数据载入失败</strong><small>${escapeHtml(error.message)}</small></div><button type="button" class="tool-button" id="reload-data">重试</button>`;
+    document.getElementById('reload-data').onclick = () => location.reload();
   });
