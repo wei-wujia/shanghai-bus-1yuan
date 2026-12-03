@@ -112,6 +112,11 @@ jobs:
         with:
           path: bus_visualization/dist
 
+      # artifact 上传完成到元数据可查询有短暂延迟，立即部署会偶发
+      # “No artifacts named github-pages were found”，这里稍等再部署。
+      - name: Wait for artifact indexing
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
