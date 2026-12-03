@@ -83,12 +83,21 @@ jobs:
           ARCHIVES: |
             2026-09-26=v1-2026-09
             2026-11-24=v1-2026-11
+            2026-11-28=v1-2026-11-28
         run: |
           echo "$ARCHIVES" | while IFS='=' read -r date ref; do
             [ -z "$ref" ] && continue
             git fetch --depth=1 origin "refs/tags/${ref}:refs/tags/${ref}"
             mkdir -p "bus_visualization/dist/archive/${date}"
             git archive "${ref}" bus_visualization/dist | tar -x -C "bus_visualization/dist/archive/${date}" --strip-components=2
+            # 2026-11-28 起 dist/data 属同步产物不再入库；归档需从同一 tag
+            # 抽取 processed 数据重建，否则归档页面会没有线路数据。
+            tmp_processed="$(mktemp -d)"
+            git archive "${ref}" data/processed | tar -x -C "$tmp_processed"
+            python bus_visualization/sync_data.py --force-index \
+              --processed-dir "${tmp_processed}/data/processed" \
+              --target-dir "bus_visualization/dist/archive/${date}"
+            rm -rf "$tmp_processed"
           done
 
       - name: Sync asset version pins to content fingerprints

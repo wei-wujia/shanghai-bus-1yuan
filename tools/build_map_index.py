@@ -43,6 +43,18 @@ DIST_DATA = ROOT / "bus_visualization" / "dist" / "data"
 TARGET = DIST_DATA / "map"
 LINES_DIR = TARGET / "lines"
 
+
+def set_paths(source=None, dist_data=None):
+    """覆盖默认路径；CI 归档历史版本时，源与目标都在归档目录里。"""
+    global SOURCE, DIST_DATA, TARGET, LINES_DIR
+    if source is not None:
+        SOURCE = Path(source)
+    if dist_data is not None:
+        DIST_DATA = Path(dist_data)
+        TARGET = DIST_DATA / "map"
+        LINES_DIR = TARGET / "lines"
+
+
 FORMAT_INDEX = "shanghai-bus-map-index@1"
 FORMAT_OVERVIEW = "shanghai-bus-map-geometry@1"
 FORMAT_MANIFEST = "shanghai-bus-map-line-manifest@1"

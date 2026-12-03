@@ -171,7 +171,7 @@ footer span { display:flex; align-items:center; gap:5px; }
 .tool-button { min-height:42px; padding:0 14px; border:1px solid rgba(20,40,58,.17); border-radius:10px; background:rgba(255,255,255,.95); box-shadow:0 5px 18px rgba(20,40,58,.12); cursor:pointer; font-weight:700; font-size:.82rem; }
 .tool-button.primary { color:white; border-color:var(--ink); background:var(--ink); }
 .tool-button.active:not(.primary) { color:var(--teal-dark); border-color:#8ec2be; }
-.map-note { position:absolute; z-index:400; right:10px; bottom:7px; padding:3px 7px; border-radius:5px; background:rgba(255,255,255,.82); color:#5f717e; font-size:.62rem; }
+.map-note { position:absolute; z-index:400; left:10px; bottom:7px; padding:3px 7px; border-radius:5px; background:rgba(255,255,255,.82); color:#5f717e; font-size:.62rem; }
 .loading-card { position:absolute; z-index:600; top:50%; left:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:13px; padding:17px 20px; border-radius:14px; background:white; box-shadow:var(--shadow); }
 .loading-card.hidden { display:none; }
 .loading-card strong,.loading-card small { display:block; }

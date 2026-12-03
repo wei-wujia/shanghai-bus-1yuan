@@ -1,6 +1,7 @@
 # 上海 0/1 元公交地图
 
-> - [2026-11-28 版（最新）](https://wei-wujia.github.io/shanghai-bus-1yuan/)
+> - [2026-12-03 版（最新）](https://wei-wujia.github.io/shanghai-bus-1yuan/)
+> - [2026-11-28 版](https://wei-wujia.github.io/shanghai-bus-1yuan/archive/2026-11-28/)
 > - [2026-11-24 版](https://wei-wujia.github.io/shanghai-bus-1yuan/archive/2026-11-24/)
 > - [2026-09-26 版](https://wei-wujia.github.io/shanghai-bus-1yuan/archive/2026-09-26/)
 
@@ -192,6 +193,17 @@ python tools/data_maintain.py migrate --apply            # 直接覆盖人工录
 ```powershell
 python tools/data_maintain.py migrate --entry-from-git f56d65d
 ```
+
+## 版本发布与归档
+
+每个线上版本对应一个 git tag，并在 GitHub Releases 写明本次变动：
+
+1. 提交数据/代码更新，打 tag（如 `v1-2026-12-03`）并推送；
+2. 在 GitHub Releases 用该 tag 发布，标题用「12月3日（最新版）」这类格式，
+   正文逐条列出线路调整、修复与界面变动；
+3. 在 `.github/workflows/deploy-pages.yml` 的 `ARCHIVES` 清单里加一行
+   「日期=tag」，部署时会自动把该版本的页面与数据快照放进 `/archive/<日期>/`；
+   最新版始终由 main 分支部署在站点根路径。
 
 ## 目录说明
 

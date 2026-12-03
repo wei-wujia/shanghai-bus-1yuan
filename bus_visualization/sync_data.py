@@ -30,6 +30,19 @@ FILENAMES = (
 _index_module = None
 
 
+def set_paths(processed_dir=None, target_dir=None):
+    """覆盖默认路径；CI 归档历史版本时，源与目标都在归档目录里。"""
+    global PROCESSED_DIR, TARGET_DIR
+    if processed_dir is not None:
+        PROCESSED_DIR = Path(processed_dir)
+    if target_dir is not None:
+        TARGET_DIR = Path(target_dir)
+    load_index_module().set_paths(
+        source=PROCESSED_DIR / "eligible_routes.json",
+        dist_data=TARGET_DIR,
+    )
+
+
 def load_index_module():
     """加载 build_map_index.py，复用其中的撤销清单与过滤口径。"""
     global _index_module
@@ -100,7 +113,13 @@ def main(argv: list[str] | None = None) -> int:
                         help="无论源数据是否变化都重建索引")
     parser.add_argument("--strict-index", action="store_true",
                         help="索引生成失败时以非零状态退出（CI 用）")
+    parser.add_argument("--processed-dir", type=Path, default=None,
+                        help="覆盖源数据目录（默认 data/processed；归档历史版本时用）")
+    parser.add_argument("--target-dir", type=Path, default=None,
+                        help="覆盖输出目录（默认 dist/data 的上级；归档历史版本时用）")
     args = parser.parse_args(argv)
+    if args.processed_dir or args.target_dir:
+        set_paths(processed_dir=args.processed_dir, target_dir=args.target_dir)
 
     # 先只做复制，索引单独调用，便于按 --strict-index 决定退出码。
     for path in sync(build_index=False):

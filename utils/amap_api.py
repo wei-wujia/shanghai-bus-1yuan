@@ -162,7 +162,9 @@ def validate_route(route: dict[str, Any]) -> list[str]:
         errors.append(f"起步价为负数: {route.get('basic_price')}")
     if total is not None and total < 0:
         errors.append(f"总票价为负数: {route.get('total_price')}")
-    if basic is not None and total is not None and basic > total:
+    # 高德把免费线路总票价记为 0，起步价字段仍常为 1，属已知写法而非矛盾；
+    # 这类方向按 fixed_zero 纳入，不在此拦截。
+    if basic is not None and total is not None and total > 0 and basic > total:
         errors.append(f"起步价 {route.get('basic_price')} 大于总票价 {route.get('total_price')}")
     return errors
 

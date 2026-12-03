@@ -1060,7 +1060,10 @@ Promise.all([
     document.getElementById('stop-count').textContent = state.physicalStops.length.toLocaleString('zh-CN');
     const asOf = dataAsOfLabel(window.__mapIndexMeta && window.__mapIndexMeta.generatedAt);
     const mapNote = document.querySelector('.map-note');
-    if (mapNote && asOf) mapNote.textContent = `地图底图 © 高德地图 · ${asOf}`;
+    if (mapNote) {
+      if (asOf) mapNote.textContent = asOf;
+      mapNote.hidden = !asOf;
+    }
     document.getElementById('loading').classList.add('hidden');
     showAll();
     registerWebMcpTools();

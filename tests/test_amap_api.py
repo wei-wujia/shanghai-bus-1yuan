@@ -60,6 +60,11 @@ class AmapApiTests(unittest.TestCase):
         inverted["basic_price"] = "3"
         inverted["total_price"] = "2"
         self.assertTrue(any("起步价" in error and "总票价" in error for error in validate_route(inverted)))
+        free = route("01路")
+        free["polylines"] = "121.5,31.2;121.6,31.3"
+        free["basic_price"] = "1"
+        free["total_price"] = "0"
+        self.assertEqual(validate_route(free), [])
         bad_price = route("01路")
         bad_price["polylines"] = "121.5,31.2;121.6,31.3"
         bad_price["total_price"] = "abc"
