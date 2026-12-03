@@ -96,7 +96,7 @@ jobs:
             git archive "${ref}" data/processed | tar -x -C "$tmp_processed"
             python bus_visualization/sync_data.py --force-index \
               --processed-dir "${tmp_processed}/data/processed" \
-              --target-dir "bus_visualization/dist/archive/${date}"
+              --target-dir "bus_visualization/dist/archive/${date}/data"
             rm -rf "$tmp_processed"
           done
 
